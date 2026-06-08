@@ -1,0 +1,1009 @@
+// THAI GREEN NURSERY - MAIN BOOTSTRAPPER & ROUTER
+import { storeEvents, getCart, getWishlist, getCurrentUser, addToCart, removeFromCart, updateQuantity, clearCart, getCartTotals, toggleWishlist, loginUser, registerUser, logoutUser, createOrder, showToast } from './store.js';
+import { PLANTS, BLOG_POSTS } from './data.js';
+
+// Import Page views
+import renderHome from './pages/home.js';
+import renderShop, { renderPlantGridItems } from './pages/shop.js';
+import renderCategories from './pages/categories.js';
+import renderDetails from './pages/details.js';
+import renderCart from './pages/cart.js';
+import renderCheckout from './pages/checkout.js';
+import renderTracking from './pages/tracking.js';
+import renderBlog from './pages/blog.js';
+import renderContact from './pages/contact.js';
+import renderAuth from './pages/auth.js';
+import renderDashboard from './pages/dashboard.js';
+
+// --- ROUTER CONFIGURATION ---
+const routes = {
+  'home': renderHome,
+  'shop': renderShop,
+  'categories': renderCategories,
+  'details': renderDetails,
+  'cart': renderCart,
+  'checkout': renderCheckout,
+  'tracking': renderTracking,
+  'blog': renderBlog,
+  'contact': renderContact,
+  'auth': renderAuth,
+  'dashboard': renderDashboard
+};
+
+// Parse current URL hash
+function parseLocation() {
+  const hash = window.location.hash || '#home';
+  const cleanHash = hash.replace(/^#/, '');
+  
+  // Split hash and search parameters if any
+  const parts = cleanHash.split('?');
+  const route = parts[0] || 'home';
+  const queryString = parts[1] || '';
+  
+  // Parse query string parameters into object
+  const params = {};
+  if (queryString) {
+    const pairs = queryString.split('&');
+    pairs.forEach(pair => {
+      const [key, val] = pair.split('=');
+      params[decodeURIComponent(key)] = decodeURIComponent(val || '');
+    });
+  }
+
+  return { route, params };
+}
+
+// Router main execution
+function router() {
+  const { route, params } = parseLocation();
+  const renderer = routes[route] || renderHome;
+
+  // Mount page content
+  const appContainer = document.getElementById('app');
+  appContainer.innerHTML = renderer(params);
+
+  // Scroll smoothly to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Update active status on Desktop navigation items
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.remove('active');
+    if (item.getAttribute('href') === `#${route}`) {
+      item.classList.add('active');
+    }
+  });
+
+  // Close Mobile Drawer if open on navigating
+  closeMobileMenu();
+
+  // Run Page-Specific event binding initialization
+  initPageLifecycle(route, params);
+}
+
+// --- GLOBAL STATE SYNCHRONIZATION ---
+function syncUI() {
+  const cart = getCart();
+  const wishlist = getWishlist();
+  const user = getCurrentUser();
+
+  // Update Cart Badges
+  const cartBadge = document.getElementById('cart-badge');
+  const cartDrawerCount = document.getElementById('cart-drawer-count');
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  if (cartBadge) cartBadge.innerText = cartCount;
+  if (cartDrawerCount) cartDrawerCount.innerText = cartCount;
+
+  // Update Wishlist Badges
+  const wishlistBadge = document.getElementById('wishlist-badge');
+  if (wishlistBadge) wishlistBadge.innerText = wishlist.length;
+
+  // Render Cart Side Drawer Items
+  renderCartDrawerItems();
+
+  // Update User Dropdown elements
+  const userGuest = document.getElementById('user-menu-guest');
+  const userRegistered = document.getElementById('user-menu-user');
+  const welcomeText = document.getElementById('menu-user-welcome');
+  const mobileGuest = document.getElementById('mobile-auth-guest');
+  const mobileUser = document.getElementById('mobile-auth-user');
+
+  if (user.isLoggedIn) {
+    if (userGuest) userGuest.classList.add('hidden');
+    if (userRegistered) userRegistered.classList.remove('hidden');
+    if (welcomeText) welcomeText.innerText = `Hello, ${user.name.split(' ')[0]}`;
+    if (mobileGuest) mobileGuest.classList.add('hidden');
+    if (mobileUser) mobileUser.classList.remove('hidden');
+  } else {
+    if (userGuest) userGuest.classList.remove('hidden');
+    if (userRegistered) userRegistered.classList.add('hidden');
+    if (mobileGuest) mobileGuest.classList.remove('hidden');
+    if (mobileUser) mobileUser.classList.add('hidden');
+  }
+}
+
+// Render Cart Drawer list
+function renderCartDrawerItems() {
+  const cart = getCart();
+  const container = document.getElementById('cart-drawer-items-container');
+  const footer = document.getElementById('cart-drawer-footer');
+  
+  if (!container) return;
+
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="empty-cart-message">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <p>Your garden cart is empty.</p>
+        <a href="#shop" class="btn btn-primary btn-sm">Start Shopping</a>
+      </div>
+    `;
+    if (footer) footer.style.display = 'none';
+    return;
+  }
+
+  if (footer) footer.style.display = 'block';
+
+  // Construct items HTML
+  const itemsHtml = cart.map(item => `
+    <div class="cart-item-card" data-id="${item.id}">
+      <img src="${item.image}" alt="${item.name}" class="cart-item-thumb">
+      <div class="cart-item-details">
+        <div class="cart-item-title-row">
+          <span class="cart-item-title">${item.name}</span>
+          <button class="cart-item-remove-btn drawer-item-remove" data-id="${item.id}"><i class="fa-regular fa-trash-can"></i></button>
+        </div>
+        <span class="cart-item-meta">${item.category}</span>
+        
+        <div class="cart-item-action-row">
+          <div class="quantity-selector">
+            <button class="drawer-qty-minus" data-id="${item.id}"><i class="fa-solid fa-minus"></i></button>
+            <span>${item.quantity}</span>
+            <button class="drawer-qty-plus" data-id="${item.id}"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <span class="cart-item-price">₹${item.price * item.quantity}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  container.innerHTML = itemsHtml;
+
+  // Update subtotal
+  const totals = getCartTotals();
+  const subtotalLabel = document.getElementById('cart-drawer-subtotal');
+  if (subtotalLabel) subtotalLabel.innerText = `₹${totals.subtotal}`;
+}
+
+// --- DRAWER TOGGLE UTILITIES ---
+function openCartDrawer() {
+  document.getElementById('cart-drawer').classList.add('active');
+  document.getElementById('drawer-backdrop').classList.add('active');
+}
+
+function closeCartDrawer() {
+  document.getElementById('cart-drawer').classList.remove('active');
+  document.getElementById('drawer-backdrop').classList.remove('active');
+}
+
+function openMobileMenu() {
+  document.getElementById('mobile-drawer').classList.add('active');
+  document.getElementById('drawer-backdrop').classList.add('active');
+}
+
+function closeMobileMenu() {
+  document.getElementById('mobile-drawer').classList.remove('active');
+  if (!document.getElementById('cart-drawer').classList.contains('active')) {
+    document.getElementById('drawer-backdrop').classList.remove('active');
+  }
+}
+
+// --- GLOBAL EVENT LISTENERS & SETUP ---
+function initGlobalEventListeners() {
+  // Hash Change routing
+  window.addEventListener('hashchange', router);
+  window.addEventListener('load', router);
+
+  // Cart Drawer open/close
+  document.getElementById('cart-drawer-trigger').addEventListener('click', openCartDrawer);
+  document.getElementById('cart-drawer-close').addEventListener('click', closeCartDrawer);
+  document.getElementById('drawer-backdrop').addEventListener('click', () => {
+    closeCartDrawer();
+    closeMobileMenu();
+  });
+
+  // Mobile navigation drawer triggers
+  document.getElementById('mobile-menu-btn').addEventListener('click', openMobileMenu);
+  document.getElementById('mobile-drawer-close').addEventListener('click', closeMobileMenu);
+
+  // Global search dropdown forms toggle
+  const searchToggle = document.getElementById('search-toggle-btn');
+  const searchDropdown = document.getElementById('search-dropdown');
+  if (searchToggle && searchDropdown) {
+    searchToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      searchDropdown.classList.toggle('active');
+    });
+    
+    // Close search dropdown on click outside
+    document.addEventListener('click', (e) => {
+      if (!searchDropdown.contains(e.target) && e.target !== searchToggle) {
+        searchDropdown.classList.remove('active');
+      }
+    });
+  }
+
+  // Global search submission
+  const globalSearchForm = document.getElementById('global-search-form');
+  if (globalSearchForm) {
+    globalSearchForm.addEventListener('submit', () => {
+      const query = document.getElementById('global-search-input').value.trim();
+      searchDropdown.classList.remove('active');
+      window.location.hash = `#shop?search=${encodeURIComponent(query)}`;
+    });
+  }
+
+  // User Dropdown toggler
+  const userTrigger = document.getElementById('user-menu-trigger');
+  const userDropdown = document.getElementById('user-dropdown');
+  if (userTrigger && userDropdown) {
+    userTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userDropdown.classList.toggle('active');
+    });
+    document.addEventListener('click', (e) => {
+      if (!userDropdown.contains(e.target) && e.target !== userTrigger) {
+        userDropdown.classList.remove('active');
+      }
+    });
+  }
+
+  // Logouts
+  const logoutBtn = document.getElementById('logout-btn');
+  const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+  if (logoutBtn) logoutBtn.addEventListener('click', () => { logoutUser(); userDropdown.classList.remove('active'); window.location.hash = '#home'; });
+  if (mobileLogoutBtn) mobileLogoutBtn.addEventListener('click', () => { logoutUser(); closeMobileMenu(); window.location.hash = '#home'; });
+
+  // Store Event Subscriptions
+  storeEvents.subscribe('cart_updated', syncUI);
+  storeEvents.subscribe('wishlist_updated', syncUI);
+  storeEvents.subscribe('auth_updated', syncUI);
+
+  // Global Event Delegation for Cart drawer inputs
+  const cartDrawerItems = document.getElementById('cart-drawer-items-container');
+  if (cartDrawerItems) {
+    cartDrawerItems.addEventListener('click', (e) => {
+      const target = e.target.closest('button');
+      if (!target) return;
+
+      const plantId = target.dataset.id;
+      if (target.classList.contains('drawer-item-remove')) {
+        removeFromCart(plantId);
+      } else if (target.classList.contains('drawer-qty-plus')) {
+        const item = getCart().find(i => i.id === plantId);
+        if (item) updateQuantity(plantId, item.quantity + 1);
+      } else if (target.classList.contains('drawer-qty-minus')) {
+        const item = getCart().find(i => i.id === plantId);
+        if (item && item.quantity > 1) updateQuantity(plantId, item.quantity - 1);
+      }
+    });
+  }
+
+  // General add-to-cart clicks delegation on #app
+  document.getElementById('app').addEventListener('click', (e) => {
+    const targetButton = e.target.closest('.add-to-cart-btn');
+    if (targetButton) {
+      const plantId = targetButton.dataset.id;
+      const plant = PLANTS.find(p => p.id === plantId);
+      if (plant) {
+        addToCart(plant, 1);
+        openCartDrawer();
+      }
+    }
+
+    const wishlistButton = e.target.closest('.plant-card-wishlist-btn');
+    if (wishlistButton) {
+      const plantId = wishlistButton.dataset.id;
+      const plant = PLANTS.find(p => p.id === plantId);
+      if (plant) {
+        toggleWishlist(plant);
+        
+        // Toggle active heart graphics
+        const isNowWish = wishlistButton.classList.toggle('active');
+        const heartIcon = wishlistButton.querySelector('i');
+        if (heartIcon) {
+          heartIcon.className = isNowWish ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+        }
+      }
+    }
+  });
+
+  // Newsletter form submission
+  const newsletterForm = document.getElementById('newsletter-subscribe-form');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', () => {
+      showToast("Subscribed! Welcome to the Greenhouse Club.");
+      newsletterForm.reset();
+    });
+  }
+}
+
+// --- PAGE LIFECYCLE ROUTING LOGIC ---
+function initPageLifecycle(route, params) {
+  switch (route) {
+    case 'shop':
+      bindShopFilters(params);
+      break;
+    case 'details':
+      bindDetailsControls(params);
+      break;
+    case 'cart':
+      bindCartControls();
+      break;
+    case 'checkout':
+      bindCheckoutControls();
+      break;
+    case 'tracking':
+      bindTrackingControls();
+      break;
+    case 'blog':
+      bindBlogFilters();
+      break;
+    case 'auth':
+      bindAuthToggles();
+      break;
+    case 'dashboard':
+      bindDashboardControls(params);
+      break;
+    default:
+      break;
+  }
+}
+
+// --- 1. SHOP FILTER LIFECYCLE ---
+function bindShopFilters(params) {
+  const sidebar = document.querySelector('.shop-sidebar');
+  if (!sidebar) return;
+
+  const priceSlider = document.getElementById('price-slider');
+  const priceSliderVal = document.getElementById('price-slider-val');
+  const sortSelect = document.getElementById('sort-select');
+  const shopSearchInput = document.getElementById('shop-search-input');
+  
+  // Realtime Filter function
+  const applyFilters = () => {
+    let filtered = [...PLANTS];
+
+    // Category check
+    const checkedCats = Array.from(sidebar.querySelectorAll('input[name="category"]:checked')).map(c => c.value);
+    if (checkedCats.length > 0) {
+      filtered = filtered.filter(p => checkedCats.includes(p.category));
+    }
+
+    // Sunlight check
+    const checkedLights = Array.from(sidebar.querySelectorAll('input[name="light"]:checked')).map(c => c.value);
+    if (checkedLights.length > 0) {
+      filtered = filtered.filter(p => checkedLights.includes(p.light));
+    }
+
+    // Water interval check
+    const checkedWater = Array.from(sidebar.querySelectorAll('input[name="water"]:checked')).map(c => c.value);
+    if (checkedWater.length > 0) {
+      filtered = filtered.filter(p => checkedWater.includes(p.water));
+    }
+
+    // Difficulty level check
+    const checkedDiffs = Array.from(sidebar.querySelectorAll('input[name="difficulty"]:checked')).map(c => c.value);
+    if (checkedDiffs.length > 0) {
+      filtered = filtered.filter(p => checkedDiffs.includes(p.difficulty));
+    }
+
+    // Toxicity check
+    const petSafeChecked = sidebar.querySelector('input[name="petSafe"]:checked');
+    if (petSafeChecked) {
+      filtered = filtered.filter(p => p.petSafe === true);
+    }
+
+    // Price check
+    const maxPrice = parseFloat(priceSlider.value);
+    filtered = filtered.filter(p => p.price <= maxPrice);
+
+    // Text Search check
+    const query = shopSearchInput.value.trim().toLowerCase();
+    if (query) {
+      filtered = filtered.filter(p => p.name.toLowerCase().includes(query) || p.scientificName.toLowerCase().includes(query) || p.category.toLowerCase().includes(query));
+    }
+
+    // Apply Sorting
+    const sortVal = sortSelect.value;
+    if (sortVal === 'price-low') {
+      filtered.sort((a, b) => a.price - b.price);
+    } else if (sortVal === 'price-high') {
+      filtered.sort((a, b) => b.price - a.price);
+    } else if (sortVal === 'name-asc') {
+      filtered.sort((a, b) => a.name.localeCompare(b.name));
+    } else {
+      // popular
+      filtered.sort((a, b) => b.rating - a.rating);
+    }
+
+    // Re-render
+    const grid = document.getElementById('shop-plant-grid');
+    if (grid) grid.innerHTML = renderPlantGridItems(filtered);
+
+    // Update count labels
+    const countNum = document.getElementById('results-count-num');
+    if (countNum) countNum.innerText = filtered.length;
+  };
+
+  // Add listeners to price slider
+  priceSlider.addEventListener('input', () => {
+    priceSliderVal.innerText = `₹${priceSlider.value}`;
+    applyFilters();
+  });
+
+  // Add listeners to all sidebar inputs
+  sidebar.querySelectorAll('input').forEach(input => {
+    input.addEventListener('change', applyFilters);
+  });
+
+  // Sorting and search inputs
+  sortSelect.addEventListener('change', applyFilters);
+  shopSearchInput.addEventListener('input', applyFilters);
+
+  // If there's an initial search query in parameters, set search field value and run filter
+  if (params.search) {
+    shopSearchInput.value = params.search;
+  }
+  
+  if (params.category || params.search) {
+    applyFilters();
+  }
+}
+
+// --- 2. DETAILS PAGE LIFECYCLE ---
+function bindDetailsControls(params) {
+  const detailContainer = document.querySelector('.detail-info');
+  if (!detailContainer) return;
+
+  const plantId = params.id || PLANTS[0].id;
+  const plant = PLANTS.find(p => p.id === plantId);
+
+  // Qty selectors
+  const qtyMinus = document.getElementById('detail-qty-minus');
+  const qtyPlus = document.getElementById('detail-qty-plus');
+  const qtyVal = document.getElementById('detail-qty-val');
+  
+  if (qtyMinus && qtyPlus && qtyVal) {
+    qtyMinus.addEventListener('click', () => {
+      let current = parseInt(qtyVal.innerText);
+      if (current > 1) qtyVal.innerText = current - 1;
+    });
+    qtyPlus.addEventListener('click', () => {
+      let current = parseInt(qtyVal.innerText);
+      qtyVal.innerText = current + 1;
+    });
+  }
+
+  // Add to cart main click
+  const addToCartBtn = document.getElementById('detail-add-to-cart');
+  if (addToCartBtn) {
+    addToCartBtn.addEventListener('click', () => {
+      const quantity = parseInt(qtyVal.innerText);
+      addToCart(plant, quantity);
+      openCartDrawer();
+    });
+  }
+
+  // Wishlist toggle main click
+  const wishBtn = document.getElementById('detail-wishlist-toggle');
+  if (wishBtn) {
+    wishBtn.addEventListener('click', () => {
+      toggleWishlist(plant);
+      const isNowWish = wishBtn.classList.toggle('active');
+      const heartIcon = wishBtn.querySelector('i');
+      if (heartIcon) {
+        heartIcon.className = isNowWish ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+      }
+    });
+  }
+
+  // Review Stars selector
+  const starsContainer = document.getElementById('review-stars-selector');
+  let selectedRating = 5;
+  if (starsContainer) {
+    starsContainer.addEventListener('click', (e) => {
+      const star = e.target.closest('.star-input-btn');
+      if (!star) return;
+      
+      selectedRating = parseInt(star.dataset.val);
+      const stars = Array.from(starsContainer.querySelectorAll('.star-input-btn'));
+      stars.forEach((s, idx) => {
+        if (idx < selectedRating) {
+          s.className = 'fa-solid fa-star star-input-btn';
+        } else {
+          s.className = 'fa-regular fa-star star-input-btn';
+        }
+      });
+    });
+  }
+
+  // Review Submission
+  const reviewForm = document.getElementById('plant-review-form');
+  if (reviewForm) {
+    reviewForm.addEventListener('submit', () => {
+      const name = document.getElementById('review-name-input').value;
+      const comment = document.getElementById('review-comment-input').value;
+      
+      const newReview = {
+        user: name,
+        rating: selectedRating,
+        date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+        comment: comment
+      };
+
+      plant.reviews.unshift(newReview);
+      plant.reviewCount += 1;
+      
+      // Recalculate average rating
+      const sum = plant.reviews.reduce((s, r) => s + r.rating, 0);
+      plant.rating = parseFloat((sum / plant.reviews.length).toFixed(1));
+
+      showToast("Review submitted! Thank you for sharing your feedback.");
+      
+      // Reload details page
+      router();
+    });
+  }
+
+  // Tab switching
+  const tabsSection = document.querySelector('.detail-tabs-section');
+  if (tabsSection) {
+    tabsSection.addEventListener('click', (e) => {
+      const tabHeader = e.target.closest('.tab-header');
+      if (!tabHeader) return;
+
+      tabsSection.querySelectorAll('.tab-header').forEach(h => h.classList.remove('active'));
+      tabsSection.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+
+      tabHeader.classList.add('active');
+      const paneId = tabHeader.dataset.tab;
+      document.getElementById(`tab-${paneId}`).classList.add('active');
+    });
+  }
+}
+
+// --- 3. FULL CART PAGE LIFECYCLE ---
+function bindCartControls() {
+  const table = document.querySelector('.cart-table');
+  if (!table) return;
+
+  // Quantity changes & Row removals
+  table.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+
+    const plantId = btn.dataset.id;
+    if (btn.classList.contains('cart-qty-btn-plus')) {
+      const item = getCart().find(i => i.id === plantId);
+      if (item) {
+        updateQuantity(plantId, item.quantity + 1);
+        router();
+      }
+    } else if (btn.classList.contains('cart-qty-btn-minus')) {
+      const item = getCart().find(i => i.id === plantId);
+      if (item && item.quantity > 1) {
+        updateQuantity(plantId, item.quantity - 1);
+        router();
+      }
+    } else if (btn.classList.contains('cart-remove-row-btn')) {
+      removeFromCart(plantId);
+      router();
+    }
+  });
+
+  // Clear Cart click
+  const clearBtn = document.getElementById('cart-clear-btn');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      clearCart();
+      router();
+    });
+  }
+
+  // Coupon apply logic
+  const couponApplyBtn = document.getElementById('cart-coupon-apply');
+  const couponInput = document.getElementById('cart-coupon-input');
+  const couponFeedback = document.getElementById('coupon-feedback');
+  
+  if (couponApplyBtn) {
+    couponApplyBtn.addEventListener('click', () => {
+      const code = couponInput.value.trim().toUpperCase();
+      if (code === 'WELCOME10' || code === 'PLANTPARENT') {
+        const totals = getCartTotals();
+        const discountAmount = Math.round(totals.subtotal * 0.1);
+        const finalCost = totals.total - discountAmount;
+        
+        document.getElementById('cart-total-cost').innerText = `₹${finalCost}`;
+        couponFeedback.style.display = 'block';
+        couponFeedback.style.color = 'var(--primary-emerald)';
+        couponFeedback.innerText = `Coupon Applied: 10% Discount (Save ₹${discountAmount})`;
+        showToast("Coupon Applied! Save 10%.");
+      } else {
+        couponFeedback.style.display = 'block';
+        couponFeedback.style.color = 'var(--danger)';
+        couponFeedback.innerText = "Invalid Promo Code. Try using WELCOME10.";
+      }
+    });
+  }
+}
+
+// --- 4. CHECKOUT PAGE LIFECYCLE (Razorpay Simulation) ---
+function bindCheckoutControls() {
+  const form = document.getElementById('checkout-form');
+  if (!form) return;
+
+  form.addEventListener('submit', () => {
+    // Collect shipping addresses
+    const shippingDetails = {
+      address: document.getElementById('check-address').value,
+      city: document.getElementById('check-city').value,
+      pincode: document.getElementById('check-pincode').value
+    };
+
+    // Open Simulated Razorpay payment Overlay
+    const rzpOverlay = document.getElementById('razorpay-sim-modal');
+    const rzpTotalText = document.getElementById('rzp-sim-amount');
+    const totals = getCartTotals();
+
+    if (rzpOverlay && rzpTotalText) {
+      rzpTotalText.innerText = `Amount: ₹${totals.total}`;
+      rzpOverlay.classList.add('active');
+    }
+
+    // Set up Razorpay simulated buttons listeners
+    const rzpClose = document.getElementById('razorpay-sim-close');
+    const rzpFailBtn = document.getElementById('rzp-sim-fail');
+    const rzpSuccessBtn = document.getElementById('rzp-sim-success');
+
+    // Remove previous listeners using replacement or clone
+    const cleanCloseBtn = rzpClose.cloneNode(true);
+    const cleanFailBtn = rzpFailBtn.cloneNode(true);
+    const cleanSuccessBtn = rzpSuccessBtn.cloneNode(true);
+    
+    rzpClose.parentNode.replaceChild(cleanCloseBtn, rzpClose);
+    rzpFailBtn.parentNode.replaceChild(cleanFailBtn, rzpFailBtn);
+    rzpSuccessBtn.parentNode.replaceChild(cleanSuccessBtn, rzpSuccessBtn);
+
+    // Close button
+    cleanCloseBtn.addEventListener('click', () => {
+      document.getElementById('razorpay-sim-modal').classList.remove('active');
+      alert("Payment cancelled. You can change shipping fields or try paying again.");
+    });
+
+    // Simulate failure
+    cleanFailBtn.addEventListener('click', () => {
+      document.getElementById('razorpay-sim-modal').classList.remove('active');
+      alert("Razorpay Error: Insufficient funds or bank network offline. Payment failed. Please try again.");
+    });
+
+    // Simulate success
+    cleanSuccessBtn.addEventListener('click', () => {
+      document.getElementById('razorpay-sim-modal').classList.remove('active');
+      
+      // Perform order creation in state
+      const created = createOrder(shippingDetails);
+      
+      showToast("Payment Authorized! Awaiting root inspection.");
+      
+      // Redirect to User Dashboard Orders tab
+      window.location.hash = `#dashboard?tab=orders`;
+    });
+
+    // Tab buttons inside Razorpay simulator
+    const methodCard = document.getElementById('method-card');
+    const methodUpi = document.getElementById('method-upi');
+    const cardDetails = document.getElementById('payment-card-details');
+    const upiDetails = document.getElementById('payment-upi-details');
+
+    methodCard.onclick = () => {
+      methodCard.classList.add('active');
+      methodUpi.classList.remove('active');
+      cardDetails.classList.remove('hidden');
+      upiDetails.classList.add('hidden');
+    };
+
+    methodUpi.onclick = () => {
+      methodUpi.classList.add('active');
+      methodCard.classList.remove('active');
+      upiDetails.classList.remove('hidden');
+      cardDetails.classList.add('hidden');
+    };
+  });
+}
+
+// --- 5. ORDER TRACKING LIFECYCLE ---
+function bindTrackingControls() {
+  const form = document.getElementById('tracking-search-form');
+  if (!form) return;
+
+  form.addEventListener('submit', () => {
+    const orderId = document.getElementById('tracking-id-input').value.trim();
+    window.location.hash = `#tracking?orderId=${encodeURIComponent(orderId)}`;
+  });
+}
+
+// --- 6. Care Blog Filters ---
+function bindBlogFilters() {
+  const pillsContainer = document.querySelector('.blog-filters-row');
+  if (!pillsContainer) return;
+
+  pillsContainer.addEventListener('click', (e) => {
+    const pill = e.target.closest('.blog-filter-pill');
+    if (!pill) return;
+
+    pillsContainer.querySelectorAll('.blog-filter-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+
+    const cat = pill.dataset.cat;
+    
+    // Perform blog items filter
+    const cards = document.querySelectorAll('#blog-posts-grid .blog-card');
+    cards.forEach(card => {
+      const cardCat = card.querySelector('.blog-card-meta span:first-child').innerText;
+      if (cat === 'all' || cardCat.toLowerCase().includes(cat.toLowerCase())) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+}
+
+// --- 7. Login Register Toggle Forms ---
+function bindAuthToggles() {
+  const loginTab = document.getElementById('auth-tab-login');
+  const regTab = document.getElementById('auth-tab-register');
+  if (!loginTab || !regTab) return;
+
+  const loginPane = document.getElementById('auth-form-login-pane');
+  const regPane = document.getElementById('auth-form-register-pane');
+
+  loginTab.onclick = () => {
+    loginTab.classList.add('active');
+    regTab.classList.remove('active');
+    loginPane.classList.remove('hidden');
+    regPane.classList.add('hidden');
+  };
+
+  regTab.onclick = () => {
+    regTab.classList.add('active');
+    loginTab.classList.remove('active');
+    regPane.classList.remove('hidden');
+    loginPane.classList.add('hidden');
+  };
+
+  // Password visibility triggers
+  document.querySelectorAll('.password-toggle-btn').forEach(btn => {
+    btn.onclick = () => {
+      const input = btn.parentNode.querySelector('input');
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+      }
+    };
+  });
+
+  // Submit Login
+  const loginForm = document.getElementById('auth-login-form');
+  if (loginForm) {
+    loginForm.addEventListener('submit', () => {
+      const email = document.getElementById('login-email').value;
+      const pass = document.getElementById('login-password').value;
+      
+      const success = loginUser(email, pass);
+      if (success) window.location.hash = '#dashboard';
+    });
+  }
+
+  // Submit Register
+  const regForm = document.getElementById('auth-register-form');
+  if (regForm) {
+    regForm.addEventListener('submit', () => {
+      const name = document.getElementById('register-name').value;
+      const email = document.getElementById('register-email').value;
+      const pass = document.getElementById('register-password').value;
+      const confirm = document.getElementById('register-confirm').value;
+
+      if (pass !== confirm) {
+        alert("Register Error: Passwords do not match. Please verify.");
+        return;
+      }
+
+      const success = registerUser(name, email, pass);
+      if (success) window.location.hash = '#dashboard';
+    });
+  }
+}
+
+// --- 8. User Dashboard & AI Plant quiz ---
+function bindDashboardControls(params) {
+  const logoutTrigger = document.getElementById('dashboard-logout-trigger');
+  if (logoutTrigger) {
+    logoutTrigger.onclick = () => {
+      logoutUser();
+      window.location.hash = '#home';
+    };
+  }
+
+  // Setup AI Recommendation Quiz flow if active
+  if (params.tab === 'ai-rec') {
+    const wizard = document.getElementById('ai-quiz-wizard');
+    if (!wizard) return;
+
+    let currentStep = 1;
+    const quizState = {
+      placement: '',
+      light: '',
+      pets: '',
+      difficulty: ''
+    };
+
+    const nextBtn = document.getElementById('quiz-next-btn');
+    const backBtn = document.getElementById('quiz-back-btn');
+    const progressFill = document.getElementById('quiz-progress-fill');
+
+    // Option cards selection click listeners
+    wizard.addEventListener('click', (e) => {
+      const optionCard = e.target.closest('.quiz-option-card');
+      if (!optionCard) return;
+
+      // Select active card
+      const stepPane = optionCard.closest('.quiz-step-pane');
+      stepPane.querySelectorAll('.quiz-option-card').forEach(c => c.classList.remove('selected'));
+      optionCard.classList.add('selected');
+
+      // Save option state
+      const key = optionCard.dataset.key;
+      const val = optionCard.dataset.val;
+      quizState[key] = val;
+    });
+
+    const updateStepView = () => {
+      // Hide all panes
+      wizard.querySelectorAll('.quiz-step-pane').forEach(p => p.classList.remove('active'));
+
+      // Show current step pane
+      const currentPane = document.getElementById(`quiz-step-${currentStep}`);
+      if (currentPane) currentPane.classList.add('active');
+
+      // Update progress bar
+      progressFill.style.width = `${currentStep * 25}%`;
+
+      // Update button labels
+      backBtn.disabled = currentStep === 1;
+      
+      if (currentStep === 4) {
+        nextBtn.innerHTML = `Get AI Recommendations <i class="fa-solid fa-wand-magic-sparkles"></i>`;
+      } else {
+        nextBtn.innerHTML = `Next Step <i class="fa-solid fa-arrow-right"></i>`;
+      }
+    };
+
+    nextBtn.addEventListener('click', () => {
+      // Validate option selected for current step
+      const activePane = wizard.querySelector(`.quiz-step-pane[data-step="${currentStep}"]`);
+      const selected = activePane.querySelector('.quiz-option-card.selected');
+
+      if (!selected) {
+        alert("Please select one of the greenhouse options before proceeding.");
+        return;
+      }
+
+      if (currentStep < 4) {
+        currentStep++;
+        updateStepView();
+      } else {
+        // Run AI match rules
+        runRecommendationEngine();
+      }
+    });
+
+    backBtn.addEventListener('click', () => {
+      if (currentStep > 1) {
+        currentStep--;
+        updateStepView();
+      }
+    });
+
+    // Recommendations processing engine
+    const runRecommendationEngine = () => {
+      // Hide controls and show loading
+      document.getElementById('quiz-controls-panel').style.display = 'none';
+      wizard.querySelectorAll('.quiz-step-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('quiz-step-loading').classList.add('active');
+      progressFill.style.width = '95%';
+
+      setTimeout(() => {
+        // Hide loading
+        document.getElementById('quiz-step-loading').classList.remove('active');
+        progressFill.style.width = '100%';
+
+        // Filter algorithm matching catalog
+        let matched = [...PLANTS];
+
+        // Match Indoor/Outdoor placement
+        if (quizState.placement === 'Indoor') {
+          matched = matched.filter(p => p.category === 'Indoor' || p.category === 'Rare Plants');
+        } else if (quizState.placement === 'Outdoor') {
+          matched = matched.filter(p => p.category === 'Outdoor' || p.category === 'Succulents & Cacti');
+        }
+
+        // Match Sunlight level
+        matched = matched.filter(p => p.light === quizState.light);
+
+        // Match pet-safety
+        if (quizState.pets === 'safe') {
+          matched = matched.filter(p => p.petSafe === true);
+        }
+
+        // Match care difficulty level
+        matched = matched.filter(p => p.difficulty === quizState.difficulty);
+
+        // Fallback: If no strict matches exist, provide 2 general recommendations
+        if (matched.length === 0) {
+          matched = [
+            PLANTS.find(p => p.id === 'snake-plant-laurentii'),
+            PLANTS.find(p => p.id === 'zebra-haworthia')
+          ].filter(Boolean);
+        }
+
+        // Construct recommendations HTML
+        const resultsGrid = document.getElementById('ai-rec-results-grid');
+        resultsGrid.innerHTML = matched.map(plant => `
+          <div class="plant-card" data-id="${plant.id}">
+            <div class="plant-card-media" style="aspect-ratio: 1/1;">
+              <a href="#details?id=${plant.id}">
+                <img src="${plant.image}" alt="${plant.name}" class="plant-card-img">
+              </a>
+            </div>
+            <div class="plant-card-content" style="padding: 16px;">
+              <span class="badge-payment" style="background-color: #e0f2fe; color: #0369a1; font-size: 0.65rem; margin-bottom: 6px; display: inline-block;">${plant.difficulty}</span>
+              <a href="#details?id=${plant.id}" class="plant-card-title" style="font-size: 0.95rem; margin-bottom: 6px;">${plant.name}</a>
+              <div class="plant-card-price-row">
+                <span class="price-current" style="font-size: 1rem;">₹${plant.price}</span>
+                <button class="plant-card-cart-btn add-to-cart-btn" data-id="${plant.id}" style="width: 30px; height: 30px;"><i class="fa-solid fa-plus" style="font-size: 0.75rem;"></i></button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        // Show results pane
+        document.getElementById('quiz-step-results').classList.add('active');
+        
+        // Retake listener
+        document.getElementById('quiz-retake-btn').onclick = () => {
+          currentStep = 1;
+          // reset option selections
+          wizard.querySelectorAll('.quiz-option-card').forEach(c => c.classList.remove('selected'));
+          document.getElementById('quiz-step-results').classList.remove('active');
+          document.getElementById('quiz-controls-panel').style.display = 'flex';
+          updateStepView();
+        };
+
+      }, 1500); // 1.5 seconds mock computational delay
+    };
+  }
+}
+
+// --- 9. BOOTSTRAPPING APPLICATION ---
+document.addEventListener('DOMContentLoaded', () => {
+  // Setup global and page event listeners
+  initGlobalEventListeners();
+  
+  // Initial sync UI
+  syncUI();
+});

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thai Green Nursery | Premium Plants & Botanical Sanctuary</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Shop premium indoor, outdoor, and rare plants at Thai Green Nursery. Nature-inspired design, custom plant recommendations, expert care advice, and secure ordering.">
+  <meta name="keywords" content="plants, nursery, indoor plants, rare plants, botanical, green, garden, buy plants online">
+  <meta name="author" content="Thai Green Nursery">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Razorpay Standard Checkout SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <p><i class="fa-solid fa-seedling"></i> Free premium shipping on orders above ₹1499! <a href="#shop" class="announcement-link">Shop Now</a></p>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <!-- Logo Branding -->
+      <a href="#home" class="logo-link" id="header-logo-container">
+        <!-- Using custom logo PNG image -->
+        <img src="assets/logo.png" alt="Thai Green Nursery Logo" class="header-logo-img">
+        <div class="logo-text">
+          <span class="brand-title">Thai Green</span>
+          <span class="brand-subtitle">Nursery</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="#home" class="nav-item" id="nav-home">Home</a></li>
+          <li><a href="#shop" class="nav-item" id="nav-shop">Shop</a></li>
+          <li><a href="#categories" class="nav-item" id="nav-categories">Categories</a></li>
+          <li><a href="#blog" class="nav-item" id="nav-blog">Care Blog</a></li>
+          <li><a href="#contact" class="nav-item" id="nav-contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Action Elements -->
+      <div class="header-actions">
+        <!-- Search Toggle and Form -->
+        <div class="search-container">
+          <button class="action-btn" id="search-toggle-btn" aria-label="Search site">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <div class="search-dropdown-form" id="search-dropdown">
+            <form id="global-search-form" onsubmit="event.preventDefault();">
+              <input type="text" id="global-search-input" placeholder="Search for plants, pots, care guides..." aria-label="Search query">
+              <button type="submit" id="global-search-submit"><i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Wishlist Link -->
+        <a href="#dashboard?tab=wishlist" class="action-btn position-relative" id="wishlist-btn" aria-label="View Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge" id="wishlist-badge">0</span>
+        </a>
+
+        <!-- Cart Trigger Button -->
+        <button class="action-btn position-relative" id="cart-drawer-trigger" aria-label="Open Cart Drawer">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cart-badge">0</span>
+        </button>
+
+        <!-- User Profile Dropdown -->
+        <div class="user-menu-container">
+          <button class="action-btn" id="user-menu-trigger" aria-label="User Account">
+            <i class="fa-regular fa-user"></i>
+          </button>
+          <div class="user-dropdown-menu" id="user-dropdown">
+            <!-- Dynamic: Loaded based on authentication state in js/app.js -->
+            <div id="user-menu-guest">
+              <p class="menu-heading">Welcome, Guest</p>
+              <a href="#auth?mode=login" class="dropdown-link"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login / Register</a>
+            </div>
+            <div id="user-menu-user" class="hidden">
+              <p class="menu-heading" id="menu-user-welcome">Hello, User</p>
+              <a href="#dashboard" class="dropdown-link"><i class="fa-solid fa-gauge"></i> My Dashboard</a>
+              <a href="#dashboard?tab=orders" class="dropdown-link"><i class="fa-solid fa-box"></i> Order History</a>
+              <button id="logout-btn" class="dropdown-link-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="action-btn mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle mobile menu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <img src="assets/logo.png" alt="Thai Green Nursery Logo" class="mobile-logo-img">
+      <button class="close-btn" id="mobile-drawer-close" aria-label="Close mobile menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="mobile-drawer-body">
+      <nav class="mobile-nav">
+        <ul>
+          <li><a href="#home" class="mobile-nav-link">Home</a></li>
+          <li><a href="#shop" class="mobile-nav-link">Shop & Catalog</a></li>
+          <li><a href="#categories" class="mobile-nav-link">Plant Categories</a></li>
+          <li><a href="#blog" class="mobile-nav-link">Plant Care Blog</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Get In Touch</a></li>
+          <li class="separator"></li>
+          <li class="auth-mobile-link" id="mobile-auth-guest">
+            <a href="#auth?mode=login" class="mobile-nav-link secondary"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login / Register</a>
+          </li>
+          <li class="auth-mobile-link hidden" id="mobile-auth-user">
+            <a href="#dashboard" class="mobile-nav-link secondary"><i class="fa-solid fa-gauge"></i> User Dashboard</a>
+            <button id="mobile-logout-btn" class="mobile-logout-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Backdrop overlay for mobile drawer and shopping cart -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- Shopping Cart Side Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Your Garden Cart (<span id="cart-drawer-count">0</span>)</h3>
+      <button class="close-btn" id="cart-drawer-close" aria-label="Close cart drawer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <!-- Cart Items Container -->
+    <div class="cart-drawer-body" id="cart-drawer-items-container">
+      <!-- Dynamic list loaded by store.js / app.js -->
+      <div class="empty-cart-message">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <p>Your cart is empty.</p>
+        <a href="#shop" class="btn btn-primary btn-sm">Start Shopping</a>
+      </div>
+    </div>
+    <!-- Cart Footer / Subtotal -->
+    <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <div class="cart-subtotal-row">
+        <span>Subtotal:</span>
+        <span class="subtotal-amount" id="cart-drawer-subtotal">₹0.00</span>
+      </div>
+      <p class="shipping-info-text"><i class="fa-solid fa-truck-fast"></i> Shipping & taxes calculated at checkout.</p>
+      <div class="cart-drawer-actions">
+        <a href="#cart" class="btn btn-outline btn-full" id="cart-view-btn">View Full Cart</a>
+        <a href="#checkout" class="btn btn-primary btn-full" id="cart-checkout-btn">Proceed To Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dynamic SPA Render App Container -->
+  <main id="app">
+    <!-- Content injected dynamically via router in app.js -->
+    <div class="page-loader">
+      <div class="spinner"></div>
+      <p>Cultivating your plant paradise...</p>
+    </div>
+  </main>
+
+  <!-- Razorpay Simulated Payment Modal (Fallback overlay for checkout flow) -->
+  <div class="razorpay-sim-modal" id="razorpay-sim-modal">
+    <div class="razorpay-sim-container">
+      <div class="razorpay-sim-header">
+        <div class="rzp-merchant-info">
+          <img src="assets/logo.png" alt="Thai Green Nursery logo" class="rzp-logo">
+          <div>
+            <h4>Thai Green Nursery</h4>
+            <p id="rzp-sim-amount">Amount: ₹0.00</p>
+          </div>
+        </div>
+        <button class="rzp-sim-close" id="razorpay-sim-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="razorpay-sim-body">
+        <div class="rzp-sim-card">
+          <div class="rzp-sim-card-header">
+            <span class="badge-payment">TEST MODE</span>
+            <p>Razorpay Secure Checkout Simulator</p>
+          </div>
+          
+          <div class="payment-options-list">
+            <div class="payment-method-item active" id="method-card">
+              <i class="fa-regular fa-credit-card"></i>
+              <span>Card (Mock Visa/Mastercard)</span>
+            </div>
+            <div class="payment-method-item" id="method-upi">
+              <i class="fa-brands fa-google-pay"></i>
+              <span>UPI / Instant NetBanking</span>
+            </div>
+          </div>
+
+          <div class="payment-details-view" id="payment-card-details">
+            <div class="form-group-row">
+              <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" class="form-control" value="4111 2222 3333 4444" disabled>
+              </div>
+            </div>
+            <div class="form-group-row col-2">
+              <div class="form-group">
+                <label>Expiry (MM/YY)</label>
+                <input type="text" class="form-control" value="12/29" disabled>
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" class="form-control" value="***" disabled>
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-details-view hidden" id="payment-upi-details">
+            <div class="form-group">
+              <label>UPI ID / VPA</label>
+              <input type="text" class="form-control" value="success@razorpay" disabled>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="razorpay-sim-footer">
+        <button class="btn btn-danger btn-sm" id="rzp-sim-fail">Simulate Payment Failure</button>
+        <button class="btn btn-success" id="rzp-sim-success"><i class="fa-solid fa-lock"></i> Authorize & Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Botanical Toast Notification -->
+  <div class="botanical-toast" id="botanical-toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span class="toast-message">Item added to garden checklist!</span>
+  </div>
+
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="footer-top">
+      <div class="footer-container">
+        <!-- Footer Col 1: About & Logo -->
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <img src="assets/logo.png" alt="Thai Green Nursery Logo" class="footer-logo-img">
+            <div>
+              <h3>Thai Green Nursery</h3>
+              <p>Premium Botanical Sanctuary</p>
+            </div>
+          </div>
+          <p class="brand-pitch">Bringing premium, hand-nurtured plants and nature-inspired aesthetics straight from our greenhouse to your living space. We cultivate green dreams.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Footer Col 2: Navigation Links -->
+        <div class="footer-col links-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#shop">Shop All Plants</a></li>
+            <li><a href="#categories">Plant Categories</a></li>
+            <li><a href="#blog">Plant Care Blog</a></li>
+            <li><a href="#dashboard?tab=ai-rec">AI Plant Recommendation</a></li>
+            <li><a href="#tracking">Order Tracking</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer Col 3: Customer Care -->
+        <div class="footer-col links-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#faq">FAQ & Care Inquiries</a></li>
+            <li><a href="#shipping">Shipping & Returns Policy</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="#terms">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer Col 4: Newsletter -->
+        <div class="footer-col newsletter-col">
+          <h4>Join The Nursery Club</h4>
+          <p>Subscribe to receive care guides, early access to rare plant drops, and 10% off your first order.</p>
+          <form class="newsletter-form" id="newsletter-subscribe-form" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Your Email Address" aria-label="Email Address for newsletter" required>
+            <button type="submit" aria-label="Subscribe to newsletter"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-container">
+        <p>&copy; 2026 Thai Green Nursery. All rights reserved. Hand-cultivated with love.</p>
+        <p class="payments-secure"><i class="fa-solid fa-shield-halved"></i> Secured with Razorpay</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Bootstrap script -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
