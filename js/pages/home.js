@@ -190,6 +190,43 @@ export default function renderHome() {
       </div>
     </section>
 
+    <!-- Social Community Links Section -->
+    <section class="section-padding" style="background-color: var(--white); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Grow With Us Online</h2>
+          <p>Join our thriving botanical family on social media for daily care tips, nursery walkthroughs, and first access to rare plant restocks.</p>
+        </div>
+        <div class="category-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto;">
+          <!-- Instagram Card -->
+          <a href="https://www.instagram.com/thaigreennursery/" target="_blank" rel="noopener noreferrer" class="social-card-link">
+            <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
+              <div style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
+                <i class="fa-brands fa-instagram" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
+              </div>
+              <div style="text-align: left;">
+                <h4 style="margin: 0 0 6px 0;">Instagram Feed</h4>
+                <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Follow @thaigreennursery for beautiful plant aesthetics, setup ideas, and daily growth updates.</p>
+              </div>
+            </div>
+          </a>
+
+          <!-- YouTube Card -->
+          <a href="https://www.youtube.com/@Thaigreennursery" target="_blank" rel="noopener noreferrer" class="social-card-link">
+            <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
+              <div style="background: #ff0000; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
+                <i class="fa-brands fa-youtube" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
+              </div>
+              <div style="text-align: left;">
+                <h4 style="margin: 0 0 6px 0;">YouTube Channel</h4>
+                <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Subscribe for nursery walkthroughs, plant propagation tutorials, and expert horticultural guides.</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Testimonials / Customer Reviews -->
     <section class="section-padding reviews-section">
       <div class="container">

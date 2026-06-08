@@ -2911,3 +2911,23 @@ ul {
     grid-column: span 1;
   }
 }
+
+/* Social Link Cards Custom Hover Effects */
+.social-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.social-card-link .contact-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--border-light);
+}
+
+.social-card-link:hover .contact-card {
+  transform: translateY(-6px);
+  border-color: var(--primary-emerald);
+  box-shadow: var(--shadow-md);
+  background-color: var(--sage-light);
+}
+
