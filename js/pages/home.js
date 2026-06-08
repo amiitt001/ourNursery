@@ -199,7 +199,7 @@ export default function renderHome() {
         </div>
         <div class="category-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto;">
           <!-- Instagram Card -->
-          <a href="https://www.instagram.com/thaigreennursery/" target="_blank" rel="noopener noreferrer" class="social-card-link">
+          <a href="https://www.instagram.com/thaigreennursery/" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
             <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
               <div style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
                 <i class="fa-brands fa-instagram" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
@@ -212,7 +212,7 @@ export default function renderHome() {
           </a>
 
           <!-- WhatsApp Catalog Card -->
-          <a href="https://wa.me/c/917679600147" target="_blank" rel="noopener noreferrer" class="social-card-link">
+          <a href="https://wa.me/c/917679600147" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
             <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%; border: 1px solid rgba(37, 211, 102, 0.3);">
               <div style="background: #25D366; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
                 <i class="fa-brands fa-whatsapp" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
@@ -225,7 +225,7 @@ export default function renderHome() {
           </a>
 
           <!-- YouTube Card -->
-          <a href="https://www.youtube.com/@Thaigreennursery" target="_blank" rel="noopener noreferrer" class="social-card-link">
+          <a href="https://www.youtube.com/@Thaigreennursery" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
             <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
               <div style="background: #ff0000; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
                 <i class="fa-brands fa-youtube" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>

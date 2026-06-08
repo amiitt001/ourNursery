@@ -2706,12 +2706,12 @@ ul {
   margin-bottom: 24px;
 }
 
-.social-links {
+.nursery-connect-links {
   display: flex;
   gap: 14px;
 }
 
-.social-links a {
+.nursery-connect-links a {
   background-color: #1E2E2A;
   color: var(--white);
   width: 36px;
@@ -2722,7 +2722,7 @@ ul {
   justify-content: center;
 }
 
-.social-links a:hover {
+.nursery-connect-links a:hover {
   background-color: var(--primary-emerald);
   transform: translateY(-2px);
 }
@@ -2842,8 +2842,25 @@ ul {
     justify-content: center;
   }
   
+  .hero-bg-blob {
+    display: block !important;
+    left: 50% !important;
+    top: 35% !important;
+    transform: translate(-50%, -50%) !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+    width: 320px !important;
+    height: 320px !important;
+    filter: blur(50px) !important;
+    z-index: 1;
+    pointer-events: none;
+  }
+
   .hero-image-container {
-    display: none !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    width: 100%;
   }
   
   .detail-layout {
@@ -2900,7 +2917,10 @@ ul {
   }
   
   .brand-subtitle {
-    display: none !important; /* Hide subtitle on mobile to fit the main brand name cleanly */
+    display: block !important;
+    font-size: 0.6rem !important;
+    letter-spacing: 1.5px !important;
+    margin-top: 1px !important;
   }
   
   .header-actions {
@@ -2949,12 +2969,12 @@ ul {
     gap: 16px !important;
   }
   
-  .social-card-link .contact-card {
+  .nursery-card-link .contact-card {
     padding: 20px !important;
     gap: 14px !important;
   }
   
-  .social-card-link .contact-card i {
+  .nursery-card-link .contact-card i {
     width: 48px !important;
     height: 48px !important;
     font-size: 1.5rem !important;
@@ -3039,18 +3059,18 @@ ul {
 }
 
 /* Social Link Cards Custom Hover Effects */
-.social-card-link {
+.nursery-card-link {
   text-decoration: none;
   color: inherit;
   display: block;
 }
 
-.social-card-link .contact-card {
+.nursery-card-link .contact-card {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: 1px solid var(--border-light);
 }
 
-.social-card-link:hover .contact-card {
+.nursery-card-link:hover .contact-card {
   transform: translateY(-6px);
   border-color: var(--primary-emerald);
   box-shadow: var(--shadow-md);
