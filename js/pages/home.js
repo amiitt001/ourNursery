@@ -197,7 +197,7 @@ export default function renderHome() {
           <h2>Grow With Us Online</h2>
           <p>Join our thriving botanical family on social media for daily care tips, nursery walkthroughs, and first access to rare plant restocks.</p>
         </div>
-        <div class="category-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto;">
+        <div class="category-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto;">
           <!-- Instagram Card -->
           <a href="https://www.instagram.com/thaigreennursery/" target="_blank" rel="noopener noreferrer" class="social-card-link">
             <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
@@ -207,6 +207,19 @@ export default function renderHome() {
               <div style="text-align: left;">
                 <h4 style="margin: 0 0 6px 0;">Instagram Feed</h4>
                 <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Follow @thaigreennursery for beautiful plant aesthetics, setup ideas, and daily growth updates.</p>
+              </div>
+            </div>
+          </a>
+
+          <!-- WhatsApp Catalog Card -->
+          <a href="https://wa.me/c/917679600147" target="_blank" rel="noopener noreferrer" class="social-card-link">
+            <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%; border: 1px solid rgba(37, 211, 102, 0.3);">
+              <div style="background: #25D366; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
+                <i class="fa-brands fa-whatsapp" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
+              </div>
+              <div style="text-align: left;">
+                <h4 style="margin: 0 0 6px 0;">WhatsApp Catalog</h4>
+                <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Browse our extensive botanical collection, check real-time stock, and order directly on WhatsApp.</p>
               </div>
             </div>
           </a>

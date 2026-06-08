@@ -21,6 +21,17 @@ export default function renderContact() {
             </div>
           </div>
 
+          <a href="https://wa.me/c/917679600147" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">
+            <div class="contact-card" style="border: 1px solid rgba(37, 211, 102, 0.4); background-color: rgba(37, 211, 102, 0.03); cursor: pointer; transition: all 0.3s ease;">
+              <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+              <div>
+                <h4 style="color: #128c7e;">Browse WhatsApp Catalog</h4>
+                <p>Chat & order directly via WhatsApp</p>
+                <p style="font-size: 0.8rem; color: var(--sage); margin-top: 4px;">Tap here to open our official digital catalog</p>
+              </div>
+            </div>
+          </a>
+
           <div class="contact-card">
             <i class="fa-solid fa-envelope"></i>
             <div>
