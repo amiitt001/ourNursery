@@ -2877,8 +2877,83 @@ ul {
     display: flex;
   }
   
+  /* Header Mobile Optimizations */
+  .header-container {
+    padding: 10px 4% !important;
+  }
+  
+  .logo-link {
+    gap: 8px !important;
+  }
+  
+  .header-logo-img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  
+  .brand-title {
+    font-size: 1.1rem !important;
+  }
+  
+  .brand-subtitle {
+    display: none !important; /* Hide subtitle on mobile to fit the main brand name cleanly */
+  }
+  
+  .header-actions {
+    gap: 8px !important;
+  }
+  
+  .action-btn {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 1.1rem !important;
+  }
+
+  /* Hero Section Buttons Stack */
+  .hero-buttons {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 auto !important;
+  }
+  
+  .hero-buttons .btn {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  
   .hero-content h1 {
-    font-size: 2.5rem;
+    font-size: 2.0rem !important;
+  }
+  
+  .section-padding {
+    padding: 44px 0;
+  }
+  
+  .section-header {
+    margin-bottom: 28px;
+  }
+  
+  .section-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .category-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  
+  .social-card-link .contact-card {
+    padding: 20px !important;
+    gap: 14px !important;
+  }
+  
+  .social-card-link .contact-card i {
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 1.5rem !important;
   }
   
   .cart-layout {
@@ -2891,6 +2966,53 @@ ul {
   
   .reviews-grid-pane {
     grid-template-columns: 1fr;
+  }
+  
+  /* Compact Product Cards on Mobile */
+  .plant-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 14px !important;
+  }
+  
+  .plant-card-media {
+    aspect-ratio: 1.1 / 1 !important; /* Shorter aspect ratio to shrink image container height */
+  }
+  
+  .plant-card-content {
+    padding: 12px !important;
+  }
+  
+  .plant-card-title {
+    font-size: 0.95rem !important;
+    margin-bottom: 6px !important;
+  }
+  
+  .plant-card-price-row {
+    margin-top: 8px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  
+  .plant-card-cart-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 6px 12px !important;
+    font-size: 0.8rem !important;
+  }
+  
+  .plant-card-wishlist-btn {
+    top: 8px !important;
+    right: 8px !important;
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.9rem !important;
+  }
+  
+  /* Footer Mobile Columns Stack */
+  .footer-container {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
   }
   
   .footer-bottom .footer-container {
