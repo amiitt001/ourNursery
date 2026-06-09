@@ -3034,13 +3034,7 @@ ul {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 14px !important;
   }
-  
-  @media (max-width: 480px) {
-    .plant-grid {
-      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
-      gap: 20px !important;
-    }
-  }
+  /* Removed 1-column override to keep 2-column grid on small mobile viewports */
   
   .plant-card-media {
     aspect-ratio: 1.1 / 1 !important; /* Shorter aspect ratio to shrink image container height */
