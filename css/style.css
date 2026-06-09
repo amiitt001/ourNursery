@@ -2901,7 +2901,19 @@ ul {
   .mobile-menu-toggle {
     display: flex;
   }
-  
+
+  /* Fix search dropdown clipping off-screen on mobile */
+  .search-dropdown-form {
+    position: fixed;
+    top: 62px; /* just below header */
+    left: 12px;
+    right: 12px;
+    width: auto;
+    min-width: unset;
+    border-radius: 12px;
+    z-index: 200;
+  }
+
   /* Header Mobile Optimizations */
   .header-container {
     padding: 10px 4% !important;
