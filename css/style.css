@@ -2874,6 +2874,7 @@ ul {
   
   .shop-layout {
     grid-template-columns: 1fr;
+    padding: 24px 16px; /* Left/right padding on mobile */
   }
   
   .shop-sidebar {
