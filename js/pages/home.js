@@ -283,7 +283,7 @@ export default function renderHome() {
           <h2>Grow With Us Online</h2>
           <p>Join our thriving botanical family on social media for daily care tips, nursery walkthroughs, and first access to rare plant restocks.</p>
         </div>
-        <div class="category-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto;">
+        <div class="social-grid">
           ${socialCardsHtml}
         </div>
       </div>

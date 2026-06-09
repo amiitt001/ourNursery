@@ -80,7 +80,7 @@ export default function renderShop(urlParams = {}) {
   }).join('');
 
   return `
-    <div class="container">
+    <div class="container w-full max-w-full overflow-x-hidden">
       <div class="shop-layout">
         
         <!-- Filters Sidebar -->
@@ -180,8 +180,8 @@ export default function renderShop(urlParams = {}) {
             
             <div class="shop-controls">
               <!-- Search Bar inside Shop -->
-              <div class="shop-search-bar" style="margin-right: 12px; display: flex; border: 1px solid var(--border-light); border-radius: 20px; overflow: hidden; background-color: var(--sand-warm);">
-                <input type="text" id="shop-search-input" placeholder="Search shop..." value="${searchKeyword}" style="border: none; padding: 6px 14px; font-size: 0.85rem; background: transparent; width: 160px;">
+              <div class="shop-search-bar w-full" style="margin-right: 12px; display: flex; border: 1px solid var(--border-light); border-radius: 20px; overflow: hidden; background-color: var(--sand-warm);">
+                <input type="text" id="shop-search-input" class="w-full" placeholder="Search shop..." value="${searchKeyword}" style="border: none; padding: 6px 14px; font-size: 0.85rem; background: transparent; width: 160px;">
                 <span style="padding: 6px 12px; background-color: var(--border-light); display: flex; align-items: center;"><i class="fa-solid fa-magnifying-glass" style="font-size: 0.8rem; color: var(--sage);"></i></span>
               </div>
 
