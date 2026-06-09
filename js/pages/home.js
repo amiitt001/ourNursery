@@ -249,7 +249,7 @@ export default function renderHome() {
       </div>
     </section>
 
-    <!-- Why Choose Thai Green Nursery (Value Propositions) -->
+    <!-- Why Choose Balaji Nursery (Value Propositions) -->
     <section class="section-padding" style="background-color: var(--sage-light);">
       <div class="container">
         <div class="section-header">
