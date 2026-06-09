@@ -3465,11 +3465,11 @@ ul {
 
 /* Responsive adjustments for chatbot */
 @media (max-width: 768px) {
-  /* Move chatbot to LEFT side so it doesn't overlap WhatsApp (right side) */
+  /* Chatbot sits directly above WhatsApp button on the right side */
   .chatbot-float-btn {
-    bottom: 20px;
-    right: auto;
-    left: 20px;
+    bottom: 84px; /* 20px (WA bottom) + 52px (WA height) + 12px gap */
+    right: 20px;
+    left: auto;
     width: 52px;
     height: 52px;
     font-size: 1.4rem;
@@ -3477,14 +3477,14 @@ ul {
   .chatbot-tooltip {
     display: none;
   }
-  /* Chatbot window opens bottom-left above the button */
+  /* Chatbot window opens from bottom-right above both buttons */
   .chatbot-window {
-    bottom: 84px;
-    right: auto;
-    left: 20px;
+    bottom: 148px; /* above chatbot button: 84 + 52 + 12 */
+    right: 20px;
+    left: auto;
     width: calc(100vw - 40px);
     height: 420px;
-    transform-origin: bottom left;
+    transform-origin: bottom right;
   }
 }
 
