@@ -1,4 +1,4 @@
-// THAI GREEN NURSERY - MAIN BOOTSTRAPPER & ROUTER
+// BALAJI NURSERY - MAIN BOOTSTRAPPER & ROUTER
 import { storeEvents, getCart, getWishlist, getCurrentUser, addToCart, removeFromCart, updateQuantity, clearCart, getCartTotals, toggleWishlist, loginUser, registerUser, logoutUser, createOrder, showToast } from './store.js';
 import { PLANTS, BLOG_POSTS } from './data.js';
 import { CONFIG } from './config.js';
@@ -16,6 +16,7 @@ import renderBlog from './pages/blog.js';
 import renderContact from './pages/contact.js';
 import renderAuth from './pages/auth.js';
 import renderDashboard from './pages/dashboard.js';
+import { initChatbot } from './chatbot.js';
 
 // --- ROUTER CONFIGURATION ---
 const routes = {
@@ -1098,4 +1099,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // Initial sync UI
   syncUI();
+
+  // Initialize interactive botanical chatbot
+  initChatbot();
 });
