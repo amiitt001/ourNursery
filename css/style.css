@@ -2992,6 +2992,39 @@ ul {
     grid-template-columns: 1fr;
   }
   
+  /* Shop Header Mobile Layout */
+  .shop-main-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+    padding: 16px !important;
+  }
+  
+  .shop-controls {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .shop-search-bar {
+    margin-right: 0 !important;
+    width: 100% !important;
+  }
+
+  .shop-search-bar input {
+    flex: 1 !important;
+    width: 100% !important;
+  }
+
+  .shop-sort-select {
+    width: 100% !important;
+  }
+  
+  .results-count {
+    text-align: center;
+  }
+  
   /* Compact Product Cards on Mobile */
   .plant-grid {
     grid-template-columns: repeat(2, 1fr) !important;
