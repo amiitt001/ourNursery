@@ -1,6 +1,8 @@
 // THAI GREEN NURSERY - MAIN BOOTSTRAPPER & ROUTER
 import { storeEvents, getCart, getWishlist, getCurrentUser, addToCart, removeFromCart, updateQuantity, clearCart, getCartTotals, toggleWishlist, loginUser, registerUser, logoutUser, createOrder, showToast } from './store.js';
 import { PLANTS, BLOG_POSTS } from './data.js';
+import { CONFIG } from './config.js';
+
 
 // Import Page views
 import renderHome from './pages/home.js';
@@ -1000,7 +1002,97 @@ function bindDashboardControls(params) {
 }
 
 // --- 9. BOOTSTRAPPING APPLICATION ---
+function applyBranding() {
+  document.title = `${CONFIG.nurseryName} | Premium Plants & Botanical Sanctuary`;
+  
+  const descMeta = document.querySelector('meta[name="description"]');
+  if (descMeta) {
+    descMeta.setAttribute('content', `Shop premium indoor, outdoor, and rare plants at ${CONFIG.nurseryName}. Nature-inspired design, custom plant recommendations, expert care advice, and secure ordering.`);
+  }
+  const authorMeta = document.querySelector('meta[name="author"]');
+  if (authorMeta) {
+    authorMeta.setAttribute('content', CONFIG.nurseryName);
+  }
+
+  const headerLogoContainer = document.getElementById('header-logo-container');
+  if (headerLogoContainer) {
+    headerLogoContainer.innerHTML = `
+      <img src="${CONFIG.logoPath}" alt="${CONFIG.nurseryName} Logo" class="header-logo-img">
+      <div class="logo-text">
+        <span class="brand-title">${CONFIG.nurseryShortName}</span>
+        <span class="brand-subtitle">Nursery</span>
+      </div>
+    `;
+  }
+
+  const mobileLogo = document.querySelector('.mobile-logo-img');
+  if (mobileLogo) {
+    mobileLogo.src = CONFIG.logoPath;
+    mobileLogo.alt = `${CONFIG.nurseryName} Logo`;
+  }
+
+  const rzpLogo = document.querySelector('.rzp-logo');
+  if (rzpLogo) {
+    rzpLogo.src = CONFIG.logoPath;
+    rzpLogo.alt = `${CONFIG.nurseryName} logo`;
+  }
+  const rzpMerchantName = document.querySelector('.rzp-merchant-info h4');
+  if (rzpMerchantName) {
+    rzpMerchantName.textContent = CONFIG.nurseryName;
+  }
+
+  const footerLogo = document.querySelector('.footer-logo');
+  if (footerLogo) {
+    footerLogo.innerHTML = `
+      <img src="${CONFIG.logoPath}" alt="${CONFIG.nurseryName} Logo" class="footer-logo-img">
+      <div>
+        <h3>${CONFIG.nurseryName}</h3>
+        <p>${CONFIG.tagline}</p>
+      </div>
+    `;
+  }
+
+  const brandPitch = document.querySelector('.brand-pitch');
+  if (brandPitch) {
+    brandPitch.textContent = `Bringing premium, hand-nurtured plants and nature-inspired aesthetics straight from our greenhouse to your living space. We cultivate green dreams.`;
+  }
+
+  const connectLinks = document.querySelector('.nursery-connect-links');
+  if (connectLinks) {
+    let linksHtml = '';
+    if (CONFIG.whatsappLink) {
+      linksHtml += `<a href="${CONFIG.whatsappLink}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Catalog"><i class="fa-brands fa-whatsapp"></i></a>`;
+    }
+    if (CONFIG.instagramLink) {
+      linksHtml += `<a href="${CONFIG.instagramLink}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>`;
+    }
+    if (CONFIG.youtubeLink) {
+      linksHtml += `<a href="${CONFIG.youtubeLink}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>`;
+    }
+    if (CONFIG.facebookLink) {
+      linksHtml += `<a href="${CONFIG.facebookLink}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>`;
+    }
+    if (CONFIG.pinterestLink) {
+      linksHtml += `<a href="${CONFIG.pinterestLink}" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>`;
+    }
+    connectLinks.innerHTML = linksHtml;
+  }
+
+  const footerCopyright = document.querySelector('.footer-bottom p:first-child');
+  if (footerCopyright) {
+    footerCopyright.innerHTML = `&copy; 2026 ${CONFIG.nurseryName}. All rights reserved. Hand-cultivated with love.`;
+  }
+
+  const whatsappFloat = document.querySelector('.whatsapp-float-btn');
+  if (whatsappFloat) {
+    whatsappFloat.href = CONFIG.whatsappLink;
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  // Apply brand identity from configuration
+  applyBranding();
+
   // Setup global and page event listeners
   initGlobalEventListeners();
   

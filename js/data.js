@@ -2438,11 +2438,13 @@ export const BLOG_POSTS = [
     `
   }
 ];
+import { CONFIG } from './config.js';
+
 export const TESTIMONIALS = [
   {
     user: "Sanjana Roy",
     rating: 5,
-    text: "The Thai Green team is incredible! My Variegated Monstera arrived in perfect condition and is absolutely flourishing. Their customer service is exceptional.",
+    text: `The ${CONFIG.nurseryShortName} team is incredible! My Variegated Monstera arrived in perfect condition and is absolutely flourishing. Their customer service is exceptional.`,
     avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
     date: "June 05, 2026"
   },

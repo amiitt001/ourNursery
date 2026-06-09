@@ -1,6 +1,7 @@
 // THAI GREEN NURSERY - HOME PAGE VIEW
 import { PLANTS, CATEGORIES, TESTIMONIALS } from '../data.js';
 import { isWishlisted } from '../store.js';
+import { CONFIG } from '../config.js';
 
 export default function renderHome() {
   // Get trending/popular plants for the grid
@@ -87,6 +88,91 @@ export default function renderHome() {
     `;
   }).join('');
 
+  // Generate Social Cards dynamically based on defined links in CONFIG
+  const socialCards = [];
+  
+  if (CONFIG.instagramLink) {
+    socialCards.push(`
+      <a href="${CONFIG.instagramLink}" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
+        <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
+          <div style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
+            <i class="fa-brands fa-instagram" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
+          </div>
+          <div style="text-align: left;">
+            <h4 style="margin: 0 0 6px 0;">Instagram Feed</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Follow our Instagram feed for beautiful plant aesthetics, setup ideas, and daily growth updates.</p>
+          </div>
+        </div>
+      </a>
+    `);
+  }
+
+  if (CONFIG.whatsappLink) {
+    socialCards.push(`
+      <a href="${CONFIG.whatsappLink}" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
+        <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%; border: 1px solid rgba(37, 211, 102, 0.3);">
+          <div style="background: #25D366; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
+            <i class="fa-brands fa-whatsapp" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
+          </div>
+          <div style="text-align: left;">
+            <h4 style="margin: 0 0 6px 0;">WhatsApp Catalog</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Browse our extensive botanical collection, check real-time stock, and order directly on WhatsApp.</p>
+          </div>
+        </div>
+      </a>
+    `);
+  }
+
+  if (CONFIG.youtubeLink) {
+    socialCards.push(`
+      <a href="${CONFIG.youtubeLink}" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
+        <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
+          <div style="background: #ff0000; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
+            <i class="fa-brands fa-youtube" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
+          </div>
+          <div style="text-align: left;">
+            <h4 style="margin: 0 0 6px 0;">YouTube Channel</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Subscribe to our channel for nursery walkthroughs, plant propagation tutorials, and expert horticultural guides.</p>
+          </div>
+        </div>
+      </a>
+    `);
+  }
+
+  if (CONFIG.facebookLink) {
+    socialCards.push(`
+      <a href="${CONFIG.facebookLink}" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
+        <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
+          <div style="background: #1877F2; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
+            <i class="fa-brands fa-facebook-f" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
+          </div>
+          <div style="text-align: left;">
+            <h4 style="margin: 0 0 6px 0;">Facebook Page</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Join our Facebook community for news updates, sales events, and interactive plant discussions.</p>
+          </div>
+        </div>
+      </a>
+    `);
+  }
+
+  if (CONFIG.pinterestLink) {
+    socialCards.push(`
+      <a href="${CONFIG.pinterestLink}" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
+        <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
+          <div style="background: #BD081C; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
+            <i class="fa-brands fa-pinterest-p" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
+          </div>
+          <div style="text-align: left;">
+            <h4 style="margin: 0 0 6px 0;">Pinterest Boards</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Pin and save our beautiful plant collections, landscape designs, and propagation boards.</p>
+          </div>
+        </div>
+      </a>
+    `);
+  }
+
+  const socialCardsHtml = socialCards.join('');
+
   return `
     <!-- Hero Section -->
     <section class="hero-section">
@@ -104,7 +190,7 @@ export default function renderHome() {
         <!-- Floating Glassmorphic Details Card -->
         <div style="background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; padding: 30px; box-shadow: var(--shadow-lg); color: var(--white); max-width: 380px; width: 100%; animation: float 6s ease-in-out infinite;">
           <h3 style="font-family: var(--font-sans); color: var(--white); font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-award" style="color: #a7f3d0;"></i> Care Guarantee</h3>
-          <p style="font-size: 0.9rem; color: var(--sand-warm); margin-bottom: 20px; line-height: 1.5; text-align: left;">Every plant is hand-inspected, roots conditioned, and acclimated before leaving our Habra nursery in West Bengal. We guarantee freshness for 30 days.</p>
+          <p style="font-size: 0.9rem; color: var(--sand-warm); margin-bottom: 20px; line-height: 1.5; text-align: left;">${CONFIG.locationDescription}</p>
           
           <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 20px;">
             <div style="text-align: center;">
@@ -198,44 +284,7 @@ export default function renderHome() {
           <p>Join our thriving botanical family on social media for daily care tips, nursery walkthroughs, and first access to rare plant restocks.</p>
         </div>
         <div class="category-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto;">
-          <!-- Instagram Card -->
-          <a href="https://www.instagram.com/thaigreennursery/" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
-            <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
-              <div style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
-                <i class="fa-brands fa-instagram" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
-              </div>
-              <div style="text-align: left;">
-                <h4 style="margin: 0 0 6px 0;">Instagram Feed</h4>
-                <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Follow @thaigreennursery for beautiful plant aesthetics, setup ideas, and daily growth updates.</p>
-              </div>
-            </div>
-          </a>
-
-          <!-- WhatsApp Catalog Card -->
-          <a href="https://wa.me/c/917679600147" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
-            <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%; border: 1px solid rgba(37, 211, 102, 0.3);">
-              <div style="background: #25D366; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
-                <i class="fa-brands fa-whatsapp" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
-              </div>
-              <div style="text-align: left;">
-                <h4 style="margin: 0 0 6px 0;">WhatsApp Catalog</h4>
-                <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Browse our extensive botanical collection, check real-time stock, and order directly on WhatsApp.</p>
-              </div>
-            </div>
-          </a>
-
-          <!-- YouTube Card -->
-          <a href="https://www.youtube.com/@Thaigreennursery" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
-            <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
-              <div style="background: #ff0000; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
-                <i class="fa-brands fa-youtube" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
-              </div>
-              <div style="text-align: left;">
-                <h4 style="margin: 0 0 6px 0;">YouTube Channel</h4>
-                <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Subscribe for nursery walkthroughs, plant propagation tutorials, and expert horticultural guides.</p>
-              </div>
-            </div>
-          </a>
+          ${socialCardsHtml}
         </div>
       </div>
     </section>

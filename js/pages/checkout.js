@@ -1,5 +1,6 @@
 // THAI GREEN NURSERY - CHECKOUT PAGE VIEW
 import { getCart, getCartTotals, getCurrentUser } from '../store.js';
+import { CONFIG } from '../config.js';
 
 export default function renderCheckout() {
   const cart = getCart();
@@ -82,7 +83,7 @@ export default function renderCheckout() {
               <span>2</span> Payment Authorization
             </div>
             
-            <p style="font-size: 0.9rem; color: #55625D; margin-bottom: 24px;">Thai Green Nursery conducts transactions safely in association with **Razorpay**. Press the button below to authorize payment and create your greenhouse order.</p>
+            <p style="font-size: 0.9rem; color: #55625D; margin-bottom: 24px;">${CONFIG.nurseryName} conducts transactions safely in association with **Razorpay**. Press the button below to authorize payment and create your greenhouse order.</p>
 
             <button type="submit" class="btn btn-primary btn-full" id="place-order-btn">
               Authorize Payment (₹${totals.total}) &nbsp;<i class="fa-solid fa-credit-card"></i>

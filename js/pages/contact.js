@@ -1,4 +1,5 @@
 // THAI GREEN NURSERY - CONTACT US PAGE VIEW
+import { CONFIG } from '../config.js';
 
 export default function renderContact() {
   return `
@@ -16,12 +17,12 @@ export default function renderContact() {
             <i class="fa-solid fa-phone"></i>
             <div>
               <h4>Greenhouse Phone Helpline</h4>
-              <p>+91 76796 00147</p>
+              <p>${CONFIG.phoneDisplay}</p>
               <p style="font-size: 0.8rem; color: var(--sage); margin-top: 4px;">Available Mon - Sat, 9:00 AM - 6:00 PM</p>
             </div>
           </div>
 
-          <a href="https://wa.me/c/917679600147" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">
+          <a href="${CONFIG.whatsappLink}" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">
             <div class="contact-card" style="border: 1px solid rgba(37, 211, 102, 0.4); background-color: rgba(37, 211, 102, 0.03); cursor: pointer; transition: all 0.3s ease;">
               <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
               <div>
@@ -36,7 +37,7 @@ export default function renderContact() {
             <i class="fa-solid fa-envelope"></i>
             <div>
               <h4>Email Inquiries</h4>
-              <p>care@thaigreennursery.in</p>
+              <p>${CONFIG.email}</p>
               <p style="font-size: 0.8rem; color: var(--sage); margin-top: 4px;">General support replies within 24 hours</p>
             </div>
           </div>
@@ -45,7 +46,7 @@ export default function renderContact() {
             <i class="fa-solid fa-location-dot"></i>
             <div>
               <h4>Main Greenhouse Location</h4>
-              <p>Thai Green Nursery, Vill: Boheragachi, P.O.- Prithiba, P.S.- Habra, West Bengal, Pin: 743704</p>
+              <p>${CONFIG.address}</p>
             </div>
           </div>
 
@@ -54,7 +55,7 @@ export default function renderContact() {
             <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(45, 106, 79, 0.08), rgba(45, 106, 79, 0.04)), url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=80') center/cover;"></div>
             <div style="position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 80%;">
               <i class="fa-solid fa-map-location-dot" style="font-size: 2rem; color: var(--primary-emerald);"></i>
-              <h4 style="margin: 8px 0 4px 0; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700;">Habra Greenhouse Hub</h4>
+              <h4 style="margin: 8px 0 4px 0; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700;">${CONFIG.locationHubName}</h4>
               <p style="font-size: 0.75rem; color: var(--primary-deep); font-weight: 600;">Open for public visits on Sundays (10 AM - 4 PM)</p>
             </div>
           </div>
