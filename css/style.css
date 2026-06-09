@@ -1256,7 +1256,7 @@ ul {
   display: grid;
   grid-template-columns: 260px 1fr;
   gap: 40px;
-  padding: 40px 0;
+  padding: 40px 24px;
 }
 
 .shop-sidebar {
@@ -2874,7 +2874,7 @@ ul {
   
   .shop-layout {
     grid-template-columns: 1fr;
-    padding: 24px 16px; /* Left/right padding on mobile */
+    padding: 24px 16px !important; /* Left/right padding on mobile */
   }
   
   .shop-sidebar {

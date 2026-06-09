@@ -80,7 +80,7 @@ export default function renderShop(urlParams = {}) {
   }).join('');
 
   return `
-    <div class="container w-full max-w-full overflow-x-hidden">
+    <div class="container w-full max-w-full overflow-x-hidden" style="padding-left: 16px; padding-right: 16px; box-sizing: border-box;">
       <div class="shop-layout">
         
         <!-- Filters Sidebar -->
