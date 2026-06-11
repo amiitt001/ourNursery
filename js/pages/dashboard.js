@@ -1,6 +1,6 @@
 // THAI GREEN NURSERY - USER DASHBOARD PAGE VIEW
 import { getCurrentUser, getWishlist } from '../store.js';
-import { PLANTS } from '../data.js';
+import { PLANTS } from '../data.js?v=1.1.2';
 
 export default function renderDashboard(urlParams = {}) {
   const user = getCurrentUser();

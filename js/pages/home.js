@@ -1,85 +1,97 @@
-// THAI GREEN NURSERY - HOME PAGE VIEW
-import { PLANTS, CATEGORIES, TESTIMONIALS } from '../data.js';
+// THEME-BASED HOME PAGE VIEW (Generic Premium Design)
+import { PLANTS, CATEGORIES, TESTIMONIALS } from '../data.js?v=1.3.0';
 import { isWishlisted } from '../store.js';
 import { CONFIG } from '../config.js';
 
 export default function renderHome() {
-  // Get trending/popular plants for the grid
-  const trendingPlants = PLANTS.slice(0, 4);
+  // Get trending/popular plants for featured section
+  const trendingPlants = PLANTS.slice(0, 8);
 
-  // Generate Categories HTML
-  const categoriesHtml = CATEGORIES.map(cat => `
-    <a href="#shop?category=${encodeURIComponent(cat.id)}" class="category-card">
-      <img src="${cat.image}" alt="${cat.name}" class="category-bg-img" loading="lazy">
-      <div class="category-overlay"></div>
-      <div class="category-info">
-        <span>${cat.count} Species</span>
-        <h3>${cat.name}</h3>
-      </div>
+  // Quick category chips for horizontal scroll
+  const quickCats = [
+    { label: 'Indoor', id: 'Indoor' },
+    { label: 'Outdoor', id: 'Outdoor' },
+    { label: 'Pots', id: 'Pots' },
+    { label: 'Rare Plants', id: 'Rare Plants' },
+    { label: 'Gifts', id: 'Gifts' },
+    { label: 'Seeds', id: 'Seeds' }
+  ];
+
+  const categoryChipsHtml = quickCats.map(cat => `
+    <a href="#shop?category=${encodeURIComponent(cat.id)}" class="theme-cat-chip">
+      <span>${cat.label}</span>
     </a>
   `).join('');
 
-  // Generate Trending Plants HTML
+  // Generate Plant Cards
   const plantCardsHtml = trendingPlants.map(plant => {
     const activeWish = isWishlisted(plant.id) ? 'active' : '';
     const heartIcon = isWishlisted(plant.id) ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
-    
-    // Check badges
+
     let badgesHtml = '';
     if (plant.badges && plant.badges.length > 0) {
-      badgesHtml = `<div class="plant-card-badges">` + 
-        plant.badges.map(b => `<span class="plant-badge ${b}">${b}</span>`).join('') + 
-        `</div>`;
+      badgesHtml = plant.badges.slice(0, 2).map(b => `<span class="theme-badge theme-badge-${b}">${b}</span>`).join('');
     }
 
-    // Price formatting
-    const priceHtml = plant.oldPrice 
-      ? `<span class="price-current">₹${plant.price}</span><span class="price-old">₹${plant.oldPrice}</span>` 
-      : `<span class="price-current">₹${plant.price}</span>`;
+    const priceHtml = plant.oldPrice
+      ? `<span class="theme-price-current">₹${plant.price}</span><span class="theme-price-old">₹${plant.oldPrice}</span>`
+      : `<span class="theme-price-current">₹${plant.price}</span>`;
+
+    const discountHtml = plant.oldPrice
+      ? `<span class="theme-discount">${Math.round((1 - plant.price / plant.oldPrice) * 100)}% OFF</span>`
+      : '';
 
     return `
-      <div class="plant-card" data-id="${plant.id}">
-        <div class="plant-card-media">
-          ${badgesHtml}
-          <button class="plant-card-wishlist-btn ${activeWish}" data-id="${plant.id}" aria-label="Add to Wishlist">
+      <div class="theme-plant-card" data-id="${plant.id}">
+        <div class="theme-card-media">
+          <div class="theme-card-badges">${badgesHtml}${discountHtml}</div>
+          <button class="theme-wishlist-btn ${activeWish}" data-id="${plant.id}" aria-label="Add to Wishlist">
             <i class="${heartIcon}"></i>
           </button>
           <a href="#details?id=${plant.id}">
-            <img src="${plant.image}" alt="${plant.name}" class="plant-card-img" loading="lazy">
+            <img src="${plant.image}" alt="${plant.name}" class="theme-card-img" loading="lazy">
           </a>
-        </div>
-        <div class="plant-card-content">
-          <span class="plant-card-category">${plant.category}</span>
-          <a href="#details?id=${plant.id}" class="plant-card-title">${plant.name}</a>
-          <div class="plant-card-rating">
-            <i class="fa-solid fa-star"></i>
-            <span>${plant.rating} (${plant.reviewCount} reviews)</span>
-          </div>
-          <div class="plant-card-price-row">
-            <div class="plant-card-prices">
-              ${priceHtml}
-            </div>
-            <button class="plant-card-cart-btn add-to-cart-btn" data-id="${plant.id}" aria-label="Add to Cart">
-              <i class="fa-solid fa-plus"></i>
+          <div class="theme-card-hover-overlay">
+            <button class="theme-quick-add add-to-cart-btn" data-id="${plant.id}">
+              <i class="fa-solid fa-bag-shopping"></i> Quick Add
             </button>
+          </div>
+        </div>
+        <div class="theme-card-body">
+          <span class="theme-card-category">${plant.category}</span>
+          <a href="#details?id=${plant.id}" class="theme-card-title">${plant.name}</a>
+          <span class="theme-card-scientific">${plant.scientificName}</span>
+          <div class="theme-card-rating">
+            <div class="theme-stars">
+              ${Array(Math.round(plant.rating)).fill('<i class="fa-solid fa-star"></i>').join('')}
+            </div>
+            <span class="theme-rating-count">(${plant.reviewCount})</span>
+          </div>
+          <div class="theme-card-footer">
+            <div class="theme-prices">${priceHtml}</div>
+            <button class="theme-add-btn add-to-cart-btn" data-id="${plant.id}" aria-label="Add to Cart">
+              Add
+            </button>
+          </div>
+          <div class="theme-card-tags">
+            <span class="theme-tag"><i class="fa-solid fa-sun"></i> ${plant.light}</span>
+            <span class="theme-tag"><i class="fa-solid fa-droplet"></i> ${plant.water}</span>
           </div>
         </div>
       </div>
     `;
   }).join('');
 
-  // Generate Testimonials HTML
-  const testimonialsHtml = TESTIMONIALS.map(t => {
+  // Testimonials
+  const testimonialsHtml = TESTIMONIALS.slice(0, 3).map(t => {
     const starsHtml = Array(t.rating).fill('<i class="fa-solid fa-star"></i>').join('');
     return `
-      <div class="review-item">
-        <div class="review-stars">
-          ${starsHtml}
-        </div>
-        <p class="review-text">"${t.text}"</p>
-        <div class="review-author">
-          <img src="${t.avatar}" alt="${t.user}" class="review-avatar" loading="lazy">
-          <div class="author-info">
+      <div class="theme-review-card">
+        <div class="theme-review-stars">${starsHtml}</div>
+        <p class="theme-review-text">"${t.text}"</p>
+        <div class="theme-review-author">
+          <img src="${t.avatar}" alt="${t.user}" class="theme-review-avatar" loading="lazy">
+          <div>
             <h4>${t.user}</h4>
             <p>${t.date}</p>
           </div>
@@ -88,216 +100,322 @@ export default function renderHome() {
     `;
   }).join('');
 
-  // Generate Social Cards dynamically based on defined links in CONFIG
-  const socialCards = [];
-  
-  if (CONFIG.instagramLink) {
-    socialCards.push(`
-      <a href="${CONFIG.instagramLink}" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
-        <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
-          <div style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
-            <i class="fa-brands fa-instagram" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
-          </div>
-          <div style="text-align: left;">
-            <h4 style="margin: 0 0 6px 0;">Instagram Feed</h4>
-            <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Follow our Instagram feed for beautiful plant aesthetics, setup ideas, and daily growth updates.</p>
-          </div>
-        </div>
-      </a>
-    `);
-  }
-
-  if (CONFIG.whatsappLink) {
-    socialCards.push(`
-      <a href="${CONFIG.whatsappLink}" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
-        <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%; border: 1px solid rgba(37, 211, 102, 0.3);">
-          <div style="background: #25D366; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
-            <i class="fa-brands fa-whatsapp" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
-          </div>
-          <div style="text-align: left;">
-            <h4 style="margin: 0 0 6px 0;">WhatsApp Catalog</h4>
-            <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Browse our extensive botanical collection, check real-time stock, and order directly on WhatsApp.</p>
-          </div>
-        </div>
-      </a>
-    `);
-  }
-
-  if (CONFIG.youtubeLink) {
-    socialCards.push(`
-      <a href="${CONFIG.youtubeLink}" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
-        <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
-          <div style="background: #ff0000; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
-            <i class="fa-brands fa-youtube" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
-          </div>
-          <div style="text-align: left;">
-            <h4 style="margin: 0 0 6px 0;">YouTube Channel</h4>
-            <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Subscribe to our channel for nursery walkthroughs, plant propagation tutorials, and expert horticultural guides.</p>
-          </div>
-        </div>
-      </a>
-    `);
-  }
-
-  if (CONFIG.facebookLink) {
-    socialCards.push(`
-      <a href="${CONFIG.facebookLink}" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
-        <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
-          <div style="background: #1877F2; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
-            <i class="fa-brands fa-facebook-f" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
-          </div>
-          <div style="text-align: left;">
-            <h4 style="margin: 0 0 6px 0;">Facebook Page</h4>
-            <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Join our Facebook community for news updates, sales events, and interactive plant discussions.</p>
-          </div>
-        </div>
-      </a>
-    `);
-  }
-
-  if (CONFIG.pinterestLink) {
-    socialCards.push(`
-      <a href="${CONFIG.pinterestLink}" target="_blank" rel="noopener noreferrer" class="nursery-card-link">
-        <div class="contact-card" style="padding: 30px; border-radius: 16px; align-items: center; gap: 20px; height: 100%;">
-          <div style="background: #BD081C; width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; flex-shrink: 0;">
-            <i class="fa-brands fa-pinterest-p" style="background: transparent; width: auto; height: auto; border-radius: 0; color: white;"></i>
-          </div>
-          <div style="text-align: left;">
-            <h4 style="margin: 0 0 6px 0;">Pinterest Boards</h4>
-            <p style="margin: 0; font-size: 0.85rem; color: var(--sage); line-height: 1.4;">Pin and save our beautiful plant collections, landscape designs, and propagation boards.</p>
-          </div>
-        </div>
-      </a>
-    `);
-  }
-
-  const socialCardsHtml = socialCards.join('');
-
   return `
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-bg-blob"></div>
-      <div class="hero-content">
-        <span class="hero-tagline"><i class="fa-solid fa-leaf"></i> Cultivating Premium Botanical Spaces</span>
-        <h1>Nurture Your Home With Living Art</h1>
-        <p>Explore our carefully curated collection of healthy, nursery-grown houseplants, rare foliage, and custom care accessories delivered directly to your doorstep.</p>
-        <div class="hero-buttons">
-          <a href="#shop" class="btn btn-primary">Shop Our Plants</a>
-          <a href="#dashboard?tab=ai-rec" class="btn btn-outline" style="border-color: var(--white); color: var(--white);">AI Recommendation Quiz</a>
+    <!-- HERO SLIDER -->
+    <section class="theme-hero-slider">
+      <div class="hero-slides-container">
+        <!-- Slide 1 -->
+        <div class="hero-slide active" data-desktop-img="assets/hero-banner-1.png" data-mobile-img="assets/phonebg1.png">
+          <a href="#shop" class="hero-slide-link">
+            <div class="hero-slide-overlay"></div>
+            <div class="hero-slide-content">
+              <span class="slide-eyebrow"><i class="fa-solid fa-seedling"></i> India's Premium Nursery</span>
+              <h2>Bring Nature <br> Home</h2>
+              <p>Fresh hand-nurtured plants <br> delivered straight to your door.</p>
+              <span class="slide-btn">Shop Plants <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+        <!-- Slide 2 -->
+        <div class="hero-slide" data-desktop-img="assets/hero-banner-2.jpg" data-mobile-img="assets/phone_banner4.png">
+          <a href="#shop" class="hero-slide-link">
+            <div class="hero-slide-overlay"></div>
+            <div class="hero-slide-content">
+              <span class="slide-eyebrow"><i class="fa-solid fa-gift"></i> Botanical Gifting</span>
+              <h2>Gift Greenery <br> & Joy</h2>
+              <p>Premium hand-potted plants <br> in luxury ceramic planters.</p>
+              <span class="slide-btn">Explore Gifts <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+        <!-- Slide 3 -->
+        <div class="hero-slide" data-desktop-img="assets/hero-banner-3.jpg" data-mobile-img="assets/phone_banner3.png">
+          <a href="#blog" class="hero-slide-link">
+            <div class="hero-slide-overlay"></div>
+            <div class="hero-slide-content">
+              <span class="slide-eyebrow"><i class="fa-solid fa-book-open-reader"></i> Expert Care Blog</span>
+              <h2>Master <br> Plant Care</h2>
+              <p>Expert tips, watering guides, <br> and plant care secrets.</p>
+              <span class="slide-btn">Read Care Blog <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+        <!-- Slide 4 -->
+        <div class="hero-slide" data-desktop-img="assets/hero-banner-4.png" data-mobile-img="assets/phonebg5.png">
+          <a href="#shop" class="hero-slide-link">
+            <div class="hero-slide-overlay"></div>
+            <div class="hero-slide-content">
+              <span class="slide-eyebrow"><i class="fa-solid fa-house-chimney-window"></i> Balcony Makeovers</span>
+              <h2>Transform <br> Your Balcony</h2>
+              <p>Turn small spaces into <br> lush green sanctuaries.</p>
+              <span class="slide-btn">Shop Balcony Plants <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+        <!-- Slide 5 -->
+        <div class="hero-slide" data-desktop-img="assets/hero-banner-5.png" data-mobile-img="assets/phone_banner2.png">
+          <a href="#shop" class="hero-slide-link">
+            <div class="hero-slide-overlay"></div>
+            <div class="hero-slide-content">
+              <span class="slide-eyebrow"><i class="fa-solid fa-sun"></i> Rare & Exotic</span>
+              <h2>Exotic Garden <br> & Fruits</h2>
+              <p>Rare exotic fruits, citrus, <br> and premium collectors' items.</p>
+              <span class="slide-btn">Shop Exotics <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
         </div>
       </div>
-      <div class="hero-image-container">
-        <!-- Floating Glassmorphic Details Card -->
-        <div style="background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; padding: 30px; box-shadow: var(--shadow-lg); color: var(--white); max-width: 380px; width: 100%; animation: float 6s ease-in-out infinite;">
-          <h3 style="font-family: var(--font-sans); color: var(--white); font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-award" style="color: #a7f3d0;"></i> Care Guarantee</h3>
-          <p style="font-size: 0.9rem; color: var(--sand-warm); margin-bottom: 20px; line-height: 1.5; text-align: left;">${CONFIG.locationDescription}</p>
-          
-          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 20px;">
-            <div style="text-align: center;">
-              <span style="font-size: 1.5rem; font-weight: 700; color: #a7f3d0; display: block;">100%</span>
-              <span style="font-size: 0.75rem; color: var(--sage-light); font-weight: 600; text-transform: uppercase;">Organic Soil</span>
-            </div>
-            <div style="text-align: center;">
-              <span style="font-size: 1.5rem; font-weight: 700; color: #a7f3d0; display: block;">Secure</span>
-              <span style="font-size: 0.75rem; color: var(--sage-light); font-weight: 600; text-transform: uppercase;">Transit Box</span>
-            </div>
+      
+      <!-- Slider Navigation Dots -->
+      <div class="slider-dots">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+        <span class="dot" data-index="3"></span>
+        <span class="dot" data-index="4"></span>
+      </div>
+
+      <!-- Arrow Controls -->
+      <button class="slider-arrow prev-arrow" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="slider-arrow next-arrow" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+    </section>
+
+    <!-- SOCIAL PROOF STRIP -->
+    <div class="theme-social-proof-strip">
+      <div class="social-proof-inner">
+        <div class="stars-col">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half-stroke"></i>
+          <span><strong>4.8/5 Rating</strong></span>
+        </div>
+        <div class="divider-dot">•</div>
+        <div class="parents-col">
+          <i class="fa-solid fa-heart"></i>
+          <span><strong>50,000+</strong> Happy Plant Parents</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANNOUNCEMENT / TRUST BAR -->
+    <div class="theme-trust-bar">
+      <div class="theme-trust-bar-inner">
+        <div class="theme-trust-bar-item">
+          <i class="fa-solid fa-truck-fast"></i>
+          <span><strong>Free Delivery</strong> on orders above ₹1499</span>
+        </div>
+        <div class="theme-trust-bar-divider"></div>
+        <div class="theme-trust-bar-item">
+          <i class="fa-solid fa-box-open"></i>
+          <span><strong>Safe Packaging</strong> — sturdy transit boxes</span>
+        </div>
+        <div class="theme-trust-bar-divider"></div>
+        <div class="theme-trust-bar-item">
+          <i class="fa-solid fa-leaf"></i>
+          <span><strong>100% Organic</strong> soil & fertilizers</span>
+        </div>
+        <div class="theme-trust-bar-divider"></div>
+        <div class="theme-trust-bar-item">
+          <i class="fa-solid fa-headset"></i>
+          <span><strong>Expert Care</strong> support via WhatsApp</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY QUICK CHIPS -->
+    <section class="theme-chips-section">
+      <div class="theme-section-container">
+        <div class="theme-chips-scroll">
+          ${categoryChipsHtml}
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED COLLECTION BANNER (Luxury Aesthetic) -->
+    <section class="theme-featured-banner" style="background-image: url('assets/background3.png');">
+      <div class="theme-featured-overlay"></div>
+      <div class="theme-featured-inner">
+        <span class="featured-eyebrow">🌿 Rare Plants Collection</span>
+        <h2>Discover Our Most <br> Unique Plants</h2>
+        <p>Curated exotic specimens, hand-nurtured for collectors and design enthusiasts.</p>
+        <a href="#shop?category=Rare%20Plants" class="theme-btn-primary featured-cta">
+          Shop Collection <i class="fa-solid fa-leaf"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- FEATURED BANNER (Promo Banner) -->
+    <section class="theme-promo-banner">
+      <div class="theme-promo-inner">
+        <div class="theme-promo-text">
+          <span class="theme-promo-eyebrow">🌱 Limited Time</span>
+          <h2>Get 4 Plants for just ₹999!</h2>
+          <p>Hand-pick any 4 plants from our beginner-friendly collection and grow your indoor jungle for less.</p>
+          <a href="#shop" class="theme-btn-primary">
+            <i class="fa-solid fa-bag-shopping"></i> Grab the Bundle
+          </a>
+        </div>
+        <div class="theme-promo-img">
+          <img 
+            src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80" 
+            alt="Plant Bundle Offer" 
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- TRENDING PLANTS -->
+    <section class="theme-section">
+      <div class="theme-section-container">
+        <div class="theme-section-header">
+          <div>
+            <span class="theme-section-label">Best Sellers</span>
+            <h2 class="theme-section-title">Trending Right Now</h2>
+            <p class="theme-section-subtitle">Best-selling plants loved by customers</p>
           </div>
+          <a href="#shop" class="theme-view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
         </div>
-      </div>
-    </section>
-
-    <!-- Curated Categories -->
-    <section class="section-padding">
-      <div class="container">
-        <div class="section-header">
-          <h2>Browse By Botanical Family</h2>
-          <p>Carefully selected categories tailored to match your specific home architecture and styling needs.</p>
-        </div>
-        <div class="category-grid">
-          ${categoriesHtml}
-        </div>
-      </div>
-    </section>
-
-    <!-- AI Recommendation Banner CTA -->
-    <section class="container">
-      <div class="ai-rec-banner">
-        <div class="ai-rec-text">
-          <h2>Confused About Which Plant Suits Your Space?</h2>
-          <p>Answer a few simple questions about your sunlight conditions, pet ownership, and watering habits, and our smart recommendation assistant will construct your ideal botanical roadmap.</p>
-          <a href="#dashboard?tab=ai-rec" class="btn btn-outline" style="border-color: var(--sand-warm); color: var(--sand-warm);">Start AI Advisor <i class="fa-solid fa-robot"></i></a>
-        </div>
-        <div class="ai-rec-icon">
-          <i class="fa-solid fa-microchip"></i>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Trending Plants -->
-    <section class="section-padding">
-      <div class="container">
-        <div class="section-header">
-          <h2>Trending Botanical Additions</h2>
-          <p>Nursery favorites and collector items currently flying off our greenhouse shelves.</p>
-        </div>
-        <div class="plant-grid">
+        <div class="theme-plant-grid">
           ${plantCardsHtml}
         </div>
-        <div class="text-center" style="margin-top: 48px;">
-          <a href="#shop" class="btn btn-outline">Explore All Products <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <!-- WHY US / USP STRIP -->
+    <section class="theme-usp-section">
+      <div class="theme-section-container">
+        <div class="theme-usp-grid">
+          <div class="theme-usp-card">
+            <div class="theme-usp-icon" style="background: #ecfdf5; color: #059669;">
+              <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+            <h3>Greenhouse Raised</h3>
+            <p>Every plant is hand-nurtured in our greenhouse estate with organic substrates and expert care protocols.</p>
+          </div>
+          <div class="theme-usp-card">
+            <div class="theme-usp-icon" style="background: #eff6ff; color: #2563eb;">
+              <i class="fa-solid fa-truck-ramp-box"></i>
+            </div>
+            <h3>Safe Transit Packaging</h3>
+            <p>Custom-engineered boxes insulate roots and protect delicate leaves during shipping — zero transit damage.</p>
+          </div>
+          <div class="theme-usp-card">
+            <div class="theme-usp-icon" style="background: #fef3c7; color: #d97706;">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h3>100% Organic</h3>
+            <p>All plants are grown in certified organic soil with zero synthetic pesticides. Safe for your family & pets.</p>
+          </div>
+          <div class="theme-usp-card">
+            <div class="theme-usp-icon" style="background: #fdf4ff; color: #9333ea;">
+              <i class="fa-solid fa-comments"></i>
+            </div>
+            <h3>Lifelong Support</h3>
+            <p>Get free plant care advice via WhatsApp from our botanical experts — forever, not just on delivery day.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Why Choose Balaji Nursery (Value Propositions) -->
-    <section class="section-padding" style="background-color: var(--sage-light);">
-      <div class="container">
-        <div class="section-header">
-          <h2>The Greenhouse Standard</h2>
-          <p>We pride ourselves on offering a premium purchasing experience from soil selection to safe packaging.</p>
-        </div>
-        <div class="category-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
-          <div class="contact-card" style="flex-direction: column; text-align: center; align-items: center;">
-            <i class="fa-solid fa-truck-ramp-box"></i>
-            <h4 style="margin: 14px 0 8px 0;">Sturdy Transit Box</h4>
-            <p style="font-size: 0.9rem;">Custom-engineered boxes insulate root structures and prevent leaves from bruising during shipping.</p>
+    <!-- AI RECOMMENDATION CTA BANNER -->
+    <section class="theme-ai-section">
+      <div class="theme-section-container">
+        <div class="theme-ai-card">
+          <div class="theme-ai-left">
+            <div class="theme-ai-icon">🤖</div>
+            <div class="theme-ai-text">
+              <h2>Not Sure Which Plant is Right For You?</h2>
+              <p>Our AI plant advisor asks about your space, sunlight, and lifestyle — then recommends the perfect plants from our collection.</p>
+              <a href="#dashboard?tab=ai-rec" class="theme-btn-primary" style="margin-top: 20px;">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Try AI Advisor — Free
+              </a>
+            </div>
           </div>
-          <div class="contact-card" style="flex-direction: column; text-align: center; align-items: center;">
-            <i class="fa-solid fa-hand-holding-heart"></i>
-            <h4 style="margin: 14px 0 8px 0;">Greenhouse Raised</h4>
-            <p style="font-size: 0.9rem;">Every single plant is nurtured by hand using premium, nutrient-packed organic substrates.</p>
-          </div>
-          <div class="contact-card" style="flex-direction: column; text-align: center; align-items: center;">
-            <i class="fa-solid fa-briefcase-medical"></i>
-            <h4 style="margin: 14px 0 8px 0;">Lifelong Botanical Help</h4>
-            <p style="font-size: 0.9rem;">Purchase includes continuous digital consultation access with our care experts.</p>
+          <div class="theme-ai-badges">
+            <div class="theme-ai-badge"><i class="fa-solid fa-sun"></i><span>Sunlight<br>Preference</span></div>
+            <div class="theme-ai-badge"><i class="fa-solid fa-paw"></i><span>Pet<br>Safety</span></div>
+            <div class="theme-ai-badge"><i class="fa-solid fa-droplet"></i><span>Watering<br>Habits</span></div>
+            <div class="theme-ai-badge"><i class="fa-solid fa-home"></i><span>Your<br>Space</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Social Community Links Section -->
-    <section class="section-padding" style="background-color: var(--white); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
-      <div class="container">
-        <div class="section-header">
-          <h2>Grow With Us Online</h2>
-          <p>Join our thriving botanical family on social media for daily care tips, nursery walkthroughs, and first access to rare plant restocks.</p>
+    <!-- COMMUNITY / SOCIAL PROOF -->
+    <section class="theme-section theme-reviews-section">
+      <div class="theme-section-container">
+        <div class="theme-section-header">
+          <div>
+            <span class="theme-section-label">Community</span>
+            <h2 class="theme-section-title">What Our Plant Parents Say</h2>
+          </div>
+          <div class="theme-rating-summary">
+            <div class="theme-big-rating">4.8</div>
+            <div>
+              <div class="theme-stars-row">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <span>Based on 800+ reviews</span>
+            </div>
+          </div>
         </div>
-        <div class="social-grid">
-          ${socialCardsHtml}
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials / Customer Reviews -->
-    <section class="section-padding reviews-section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Whispers From The Garden</h2>
-          <p>Read review stories from plant parents who transformed their apartments with our collections.</p>
-        </div>
-        <div class="reviews-carousel">
+        <div class="theme-reviews-grid">
           ${testimonialsHtml}
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECT WITH US -->
+    <section class="theme-connect-section">
+      <div class="theme-section-container">
+        <div class="theme-connect-grid">
+          <a href="${CONFIG.whatsappLink}" target="_blank" rel="noopener noreferrer" class="theme-connect-card theme-connect-wa">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div>
+              <h3>WhatsApp Catalog</h3>
+              <p>Browse & order directly on WhatsApp. Real-time stock updates & instant replies.</p>
+              <span class="theme-connect-cta">Chat Now <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="${CONFIG.instagramLink}" target="_blank" rel="noopener noreferrer" class="theme-connect-card theme-connect-ig">
+            <i class="fa-brands fa-instagram"></i>
+            <div>
+              <h3>Instagram Feed</h3>
+              <p>Follow our Instagram feed for daily plant aesthetics, care tips, and new arrivals.</p>
+              <span class="theme-connect-cta">Follow Us <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="${CONFIG.youtubeLink}" target="_blank" rel="noopener noreferrer" class="theme-connect-card theme-connect-yt">
+            <i class="fa-brands fa-youtube"></i>
+            <div>
+              <h3>YouTube Channel</h3>
+              <p>Watch propagation tutorials, nursery walkthroughs & expert care guides.</p>
+              <span class="theme-connect-cta">Watch Now <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER SIGNUP -->
+    <section class="theme-newsletter-section">
+      <div class="theme-section-container">
+        <div class="theme-newsletter-inner">
+          <div class="theme-newsletter-text">
+            <span>🌿 Join the Nursery Club</span>
+            <h2>Get 10% Off Your First Order</h2>
+            <p>Subscribe for rare plant drop alerts, seasonal care guides, and exclusive member discounts.</p>
+          </div>
+          <form class="theme-newsletter-form" id="newsletter-subscribe-form" onsubmit="event.preventDefault(); this.querySelector('.theme-nl-success').classList.remove('hidden');">
+            <div class="theme-nl-input-wrap">
+              <input type="email" placeholder="Enter your email address" aria-label="Email for newsletter" required>
+              <button type="submit">Subscribe <i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+            <p class="theme-nl-success hidden">🎉 Welcome to our Nursery family! Check your inbox.</p>
+            <p class="theme-nl-note">No spam, unsubscribe anytime. By subscribing you agree to our privacy policy.</p>
+          </form>
         </div>
       </div>
     </section>

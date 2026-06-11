@@ -1,5 +1,5 @@
 // THAI GREEN NURSERY - SHOP PAGE VIEW
-import { PLANTS, CATEGORIES } from '../data.js';
+import { PLANTS, CATEGORIES } from '../data.js?v=1.1.2';
 import { isWishlisted } from '../store.js';
 
 // Helper to render the plant cards inside the grid

@@ -1,6 +1,6 @@
-// BALAJI NURSERY - MAIN BOOTSTRAPPER & ROUTER
+// VERDANT HAVEN NURSERY - MAIN BOOTSTRAPPER & ROUTER
 import { storeEvents, getCart, getWishlist, getCurrentUser, addToCart, removeFromCart, updateQuantity, clearCart, getCartTotals, toggleWishlist, loginUser, registerUser, logoutUser, createOrder, showToast } from './store.js';
-import { PLANTS, BLOG_POSTS } from './data.js';
+import { PLANTS, BLOG_POSTS, MEGA_MENU } from './data.js?v=1.3.0';
 import { CONFIG } from './config.js';
 
 
@@ -109,6 +109,8 @@ function syncUI() {
   const welcomeText = document.getElementById('menu-user-welcome');
   const mobileGuest = document.getElementById('mobile-auth-guest');
   const mobileUser = document.getElementById('mobile-auth-user');
+  const mobileProfileWelcome = document.getElementById('mobile-profile-welcome');
+  const mobileProfileSub = document.getElementById('mobile-profile-sub');
 
   if (user.isLoggedIn) {
     if (userGuest) userGuest.classList.add('hidden');
@@ -116,11 +118,15 @@ function syncUI() {
     if (welcomeText) welcomeText.innerText = `Hello, ${user.name.split(' ')[0]}`;
     if (mobileGuest) mobileGuest.classList.add('hidden');
     if (mobileUser) mobileUser.classList.remove('hidden');
+    if (mobileProfileWelcome) mobileProfileWelcome.innerText = `Hello, ${user.name.split(' ')[0]}`;
+    if (mobileProfileSub) mobileProfileSub.innerText = user.email || 'Plant Parent Member';
   } else {
     if (userGuest) userGuest.classList.remove('hidden');
     if (userRegistered) userRegistered.classList.add('hidden');
     if (mobileGuest) mobileGuest.classList.remove('hidden');
     if (mobileUser) mobileUser.classList.add('hidden');
+    if (mobileProfileWelcome) mobileProfileWelcome.innerText = 'Welcome, Guest';
+    if (mobileProfileSub) mobileProfileSub.innerText = 'Log in to track orders';
   }
 }
 
@@ -197,6 +203,161 @@ function closeMobileMenu() {
   document.getElementById('mobile-drawer').classList.remove('active');
   if (!document.getElementById('cart-drawer').classList.contains('active')) {
     document.getElementById('drawer-backdrop').classList.remove('active');
+  }
+}
+
+function initMegaMenu() {
+  const header = document.querySelector('.main-header');
+  const menu = document.getElementById('mega-menu');
+  const categoryList = document.getElementById('mega-menu-categories');
+  const promo = document.getElementById('mega-menu-promo');
+  const mobileContainer = document.getElementById('mobile-mega-menu-item');
+  const triggers = [...document.querySelectorAll('.mega-menu-trigger')];
+  const categories = MEGA_MENU.categories || [];
+  let activeIndex = 0;
+  let closeTimer = null;
+
+  if (!header || !menu || !categoryList || !promo || !categories.length) return;
+
+  categoryList.innerHTML = categories.map((category, index) => `
+    <button class="mega-category-button ${index === 0 ? 'active' : ''}" type="button" role="tab"
+      id="mega-category-${index}" aria-selected="${index === 0}" aria-controls="mega-menu-promo" tabindex="${index === 0 ? '0' : '-1'}" data-index="${index}">
+      <span>${category.label}</span>
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </button>
+  `).join('');
+
+  function renderPromo(index) {
+    const category = categories[index];
+    activeIndex = index;
+    promo.classList.remove('is-changing');
+    void promo.offsetWidth;
+    promo.innerHTML = `
+      <img src="${category.image}" alt="" loading="lazy" decoding="async" class="mega-promo-image">
+      <div class="mega-promo-overlay"></div>
+      <div class="mega-promo-content">
+        <span class="mega-promo-eyebrow">${MEGA_MENU.eyebrow}</span>
+        <h2>${category.label}</h2>
+        <p>${category.description}</p>
+        <a href="${category.href}" class="mega-promo-cta">${category.ctaLabel}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    `;
+    promo.setAttribute('aria-labelledby', `mega-category-${index}`);
+    promo.classList.add('is-changing');
+
+    categoryList.querySelectorAll('.mega-category-button').forEach((button, buttonIndex) => {
+      const isActive = buttonIndex === index;
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-selected', String(isActive));
+      button.tabIndex = isActive ? 0 : -1;
+    });
+  }
+
+  function openMenu() {
+    if (window.innerWidth <= 768) return;
+    clearTimeout(closeTimer);
+    menu.classList.add('active');
+    menu.setAttribute('aria-hidden', 'false');
+    triggers.forEach(trigger => trigger.setAttribute('aria-expanded', 'true'));
+  }
+
+  function closeMenu(immediate = false) {
+    clearTimeout(closeTimer);
+    const close = () => {
+      menu.classList.remove('active');
+      menu.setAttribute('aria-hidden', 'true');
+      triggers.forEach(trigger => trigger.setAttribute('aria-expanded', 'false'));
+    };
+    if (immediate) close();
+    else closeTimer = setTimeout(close, 200);
+  }
+
+  categoryList.addEventListener('mouseover', event => {
+    const button = event.target.closest('.mega-category-button');
+    const index = Number(button?.dataset.index);
+    if (button && index !== activeIndex) renderPromo(index);
+  });
+
+  categoryList.addEventListener('focusin', event => {
+    const button = event.target.closest('.mega-category-button');
+    const index = Number(button?.dataset.index);
+    if (button && index !== activeIndex) renderPromo(index);
+  });
+
+  categoryList.addEventListener('keydown', event => {
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === 'ArrowRight') {
+      promo.querySelector('a')?.focus();
+      return;
+    }
+    const nextIndex = event.key === 'Home' ? 0 :
+      event.key === 'End' ? categories.length - 1 :
+      (activeIndex + (event.key === 'ArrowDown' ? 1 : -1) + categories.length) % categories.length;
+    renderPromo(nextIndex);
+    categoryList.querySelector(`[data-index="${nextIndex}"]`)?.focus();
+  });
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('mouseenter', openMenu);
+    trigger.addEventListener('focus', openMenu);
+    trigger.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        openMenu();
+        categoryList.querySelector('.mega-category-button.active')?.focus();
+      }
+    });
+  });
+
+  header.addEventListener('mouseenter', event => {
+    if (event.target.closest('.mega-menu, .mega-menu-trigger')) openMenu();
+  });
+  header.addEventListener('mouseleave', () => closeMenu());
+  menu.addEventListener('focusin', openMenu);
+  menu.addEventListener('focusout', event => {
+    if (!header.contains(event.relatedTarget)) closeMenu();
+  });
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu(true);
+  });
+  triggers.forEach(trigger => trigger.addEventListener('click', () => closeMenu(true)));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.classList.contains('active')) {
+      closeMenu(true);
+      triggers[0]?.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth <= 768) closeMenu(true);
+  });
+
+  renderPromo(0);
+
+  if (mobileContainer) {
+    mobileContainer.innerHTML = `
+      <button class="mobile-mega-toggle" type="button" aria-expanded="false" aria-controls="mobile-mega-panel">
+        <span>${MEGA_MENU.label}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="mobile-mega-panel" id="mobile-mega-panel" hidden>
+        ${categories.map(category => `
+          <a href="${category.href}" class="mobile-mega-category">
+            <img src="${category.image}" alt="" loading="lazy" decoding="async">
+            <span><strong>${category.label}</strong><small>${category.description}</small></span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        `).join('')}
+        <a href="#categories" class="mobile-mega-all">View all plant categories</a>
+      </div>
+    `;
+    const toggle = mobileContainer.querySelector('.mobile-mega-toggle');
+    const panel = mobileContainer.querySelector('.mobile-mega-panel');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      panel.hidden = expanded;
+      mobileContainer.classList.toggle('active', !expanded);
+    });
   }
 }
 
@@ -333,6 +494,11 @@ function initGlobalEventListeners() {
 // --- PAGE LIFECYCLE ROUTING LOGIC ---
 function initPageLifecycle(route, params) {
   switch (route) {
+    case 'home':
+    case '':
+      initHomeSlider();
+      initCollectionsCarousel();
+      break;
     case 'shop':
       bindShopFilters(params);
       break;
@@ -358,8 +524,310 @@ function initPageLifecycle(route, params) {
       bindDashboardControls(params);
       break;
     default:
+      initHomeSlider(); // Default fallback also initializes home slider
+      initCollectionsCarousel();
       break;
   }
+}
+
+// --- HOME HERO SLIDER LIFECYCLE ---
+let homeSliderInterval = null;
+
+function initHomeSlider() {
+  // Clear any existing interval to prevent multiple running timers
+  if (homeSliderInterval) {
+    clearInterval(homeSliderInterval);
+    homeSliderInterval = null;
+  }
+
+  if (window.homeSliderResizeHandler) {
+    window.removeEventListener('resize', window.homeSliderResizeHandler);
+    window.homeSliderResizeHandler = null;
+  }
+
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.slider-dots .dot');
+  const prevBtn = document.querySelector('.prev-arrow');
+  const nextBtn = document.querySelector('.next-arrow');
+
+  if (!slides.length) return;
+
+  // Set initial background images based on responsive design
+  const updateSlideBackgrounds = () => {
+    const isMobile = window.innerWidth <= 768;
+    slides.forEach(slide => {
+      const imgUrl = isMobile ? slide.getAttribute('data-mobile-img') : slide.getAttribute('data-desktop-img');
+      if (imgUrl) {
+        slide.style.backgroundImage = `url('${imgUrl}')`;
+      }
+    });
+  };
+
+  updateSlideBackgrounds();
+
+  const handleResize = () => {
+    updateSlideBackgrounds();
+  };
+  window.homeSliderResizeHandler = handleResize;
+  window.addEventListener('resize', handleResize);
+
+  let currentIndex = 0;
+  const slideDuration = 5000; // 5 seconds per slide
+
+  function showSlide(index) {
+    // Wrap around index
+    if (index >= slides.length) {
+      currentIndex = 0;
+    } else if (index < 0) {
+      currentIndex = slides.length - 1;
+    } else {
+      currentIndex = index;
+    }
+
+    // Update active class on slides
+    slides.forEach((slide, i) => {
+      if (i === currentIndex) {
+        slide.classList.add('active');
+      } else {
+        slide.classList.remove('active');
+      }
+    });
+
+    // Update active class on dots
+    dots.forEach((dot, i) => {
+      if (i === currentIndex) {
+        dot.classList.add('active');
+      } else {
+        dot.classList.remove('active');
+      }
+    });
+  }
+
+  function startAutoplay() {
+    if (homeSliderInterval) clearInterval(homeSliderInterval);
+    homeSliderInterval = setInterval(() => {
+      showSlide(currentIndex + 1);
+    }, slideDuration);
+  }
+
+  // Event listener for dots
+  dots.forEach(dot => {
+    dot.addEventListener('click', (e) => {
+      const index = parseInt(e.target.getAttribute('data-index'));
+      showSlide(index);
+      startAutoplay(); // Reset timer on manual navigation
+    });
+  });
+
+  // Event listeners for arrows
+  if (prevBtn) {
+    prevBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      showSlide(currentIndex - 1);
+      startAutoplay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      showSlide(currentIndex + 1);
+      startAutoplay();
+    });
+  }
+
+  // Start autoplay immediately
+  startAutoplay();
+}
+
+// --- HOME COLLECTIONS CAROUSEL LIFECYCLE ---
+let collectionsCarouselInterval = null;
+
+function initCollectionsCarousel() {
+  if (collectionsCarouselInterval) {
+    clearInterval(collectionsCarouselInterval);
+    collectionsCarouselInterval = null;
+  }
+
+  if (window.collectionsCarouselResizeHandler) {
+    window.removeEventListener('resize', window.collectionsCarouselResizeHandler);
+    window.collectionsCarouselResizeHandler = null;
+  }
+
+  const viewport = document.querySelector('.carousel-track-viewport');
+  const track = document.getElementById('collections-carousel-track');
+  const prevBtn = document.querySelector('.prev-carousel-arrow');
+  const nextBtn = document.querySelector('.next-carousel-arrow');
+
+  if (!viewport || !track) return;
+
+  const originalCards = Array.from(track.children);
+  if (originalCards.length < 3) return; // Need at least 3 cards to loop nicely
+
+  // Clean up any previously cloned elements to avoid duplication on re-init
+  const existingClones = track.querySelectorAll('.cloned-card');
+  existingClones.forEach(clone => clone.remove());
+
+  // Re-fetch original cards after clean up
+  const cleanOriginalCards = Array.from(track.children);
+  const N = cleanOriginalCards.length;
+
+  // Clone 4 items from start and append them
+  cleanOriginalCards.slice(0, 4).forEach(card => {
+    const clone = card.cloneNode(true);
+    clone.classList.add('cloned-card');
+    track.appendChild(clone);
+  });
+  // Clone 4 items from end and prepend them
+  cleanOriginalCards.slice(-4).reverse().forEach(card => {
+    const clone = card.cloneNode(true);
+    clone.classList.add('cloned-card');
+    track.insertBefore(clone, track.firstChild);
+  });
+
+  let cardWidth = cleanOriginalCards[0].offsetWidth || 290;
+  let gap = 24; // Matches CSS gap
+  
+  function getTranslateX(index) {
+    const cardPlusGap = cardWidth + gap;
+    return -(index * cardPlusGap);
+  }
+
+  let currentIndex = 4;
+  let isTransitioning = false;
+
+  // Set initial position
+  track.style.transition = 'none';
+  track.style.transform = `translateX(${getTranslateX(currentIndex)}px)`;
+
+  // Recalculate card width on resize
+  const handleResize = () => {
+    const trackCheck = document.getElementById('collections-carousel-track');
+    if (!trackCheck) {
+      window.removeEventListener('resize', handleResize);
+      return;
+    }
+    cardWidth = cleanOriginalCards[0].offsetWidth || 290;
+    track.style.transition = 'none';
+    track.style.transform = `translateX(${getTranslateX(currentIndex)}px)`;
+  };
+  window.collectionsCarouselResizeHandler = handleResize;
+  window.addEventListener('resize', handleResize);
+
+  function moveToSlide(index, withTransition = true) {
+    if (isTransitioning && withTransition) return;
+    if (withTransition) {
+      isTransitioning = true;
+      track.style.transition = 'transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+    } else {
+      track.style.transition = 'none';
+    }
+
+    currentIndex = index;
+    track.style.transform = `translateX(${getTranslateX(currentIndex)}px)`;
+  }
+
+  // Listen to transitionend to check boundary and reset instantly
+  const handleTransitionEnd = () => {
+    isTransitioning = false;
+    if (currentIndex >= N + 4) {
+      moveToSlide(4, false);
+    } else if (currentIndex <= 3) {
+      moveToSlide(N + 3, false);
+    }
+  };
+  track.addEventListener('transitionend', handleTransitionEnd);
+
+  function startAutoplay() {
+    if (collectionsCarouselInterval) clearInterval(collectionsCarouselInterval);
+    collectionsCarouselInterval = setInterval(() => {
+      moveToSlide(currentIndex + 1);
+    }, 4000); // Auto scroll every 4 seconds
+  }
+
+  // Next / Prev click handlers
+  if (nextBtn) {
+    nextBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveToSlide(currentIndex + 1);
+      startAutoplay();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveToSlide(currentIndex - 1);
+      startAutoplay();
+    });
+  }
+
+  // Desktop Mouse Drag Support
+  let isDragging = false;
+  let startX = 0;
+
+  const handleMouseDown = (e) => {
+    if (window.innerWidth <= 768) return;
+    isDragging = true;
+    startX = e.pageX;
+    track.style.transition = 'none';
+    clearInterval(collectionsCarouselInterval);
+    e.preventDefault();
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDragging) return;
+    const currentX = e.pageX;
+    const diff = currentX - startX;
+    const baseTranslate = getTranslateX(currentIndex);
+    track.style.transform = `translateX(${baseTranslate + diff}px)`;
+  };
+
+  const handleDragEnd = (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    const endX = e.pageX || startX;
+    const diff = endX - startX;
+    
+    const threshold = 80;
+    if (diff < -threshold) {
+      moveToSlide(currentIndex + 1);
+    } else if (diff > threshold) {
+      moveToSlide(currentIndex - 1);
+    } else {
+      moveToSlide(currentIndex);
+    }
+    startAutoplay();
+  };
+
+  viewport.addEventListener('mousedown', handleMouseDown);
+  viewport.addEventListener('mousemove', handleMouseMove);
+  viewport.addEventListener('mouseup', handleDragEnd);
+  viewport.addEventListener('mouseleave', handleDragEnd);
+
+  // Mobile Touch Swipe Support
+  let touchStartX = 0;
+  viewport.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    clearInterval(collectionsCarouselInterval);
+  }, { passive: true });
+
+  viewport.addEventListener('touchend', (e) => {
+    const touchEndX = e.changedTouches[0].clientX;
+    const diff = touchEndX - touchStartX;
+    const threshold = 50;
+
+    if (diff < -threshold) {
+      moveToSlide(currentIndex + 1);
+    } else if (diff > threshold) {
+      moveToSlide(currentIndex - 1);
+    } else {
+      moveToSlide(currentIndex);
+    }
+    startAutoplay();
+  }, { passive: true });
+
+  startAutoplay();
 }
 
 // --- 1. SHOP FILTER LIFECYCLE ---
@@ -1090,12 +1558,36 @@ function applyBranding() {
   }
 }
 
+// Function to set hero slider images based on screen size
+export function setHeroSliderImages() {
+  const slides = document.querySelectorAll('.hero-slide');
+  if (slides.length === 0) return; // Don't run if slides aren't on the page
+
+  const isMobile = window.innerWidth <= 768;
+
+  slides.forEach(slide => {
+    const desktopImg = slide.dataset.desktopImg;
+    const mobileImg = slide.dataset.mobileImg;
+
+    if (isMobile && mobileImg) {
+      slide.style.backgroundImage = `url('${mobileImg}')`;
+    } else {
+      slide.style.backgroundImage = `url('${desktopImg}')`;
+    }
+  });
+}
+  
+// Initial call and event listener for window resize
+// We will call setHeroSliderImages from the router after the page is rendered.
+window.addEventListener('resize', setHeroSliderImages);
+
 document.addEventListener('DOMContentLoaded', () => {
   // Apply brand identity from configuration
   applyBranding();
 
   // Setup global and page event listeners
   initGlobalEventListeners();
+  initMegaMenu();
   
   // Initial sync UI
   syncUI();

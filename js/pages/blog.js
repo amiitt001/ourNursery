@@ -1,5 +1,5 @@
 // THAI GREEN NURSERY - PLANT CARE BLOG VIEW
-import { BLOG_POSTS } from '../data.js';
+import { BLOG_POSTS } from '../data.js?v=1.1.2';
 
 export default function renderBlog(urlParams = {}) {
   const articleId = urlParams.id || '';

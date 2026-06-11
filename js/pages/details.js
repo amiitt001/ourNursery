@@ -1,5 +1,5 @@
 // THAI GREEN NURSERY - PLANT DETAILS PAGE VIEW
-import { PLANTS } from '../data.js';
+import { PLANTS } from '../data.js?v=1.1.2';
 import { isWishlisted } from '../store.js';
 
 export default function renderDetails(urlParams = {}) {

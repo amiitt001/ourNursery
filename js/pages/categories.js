@@ -1,5 +1,5 @@
 // THAI GREEN NURSERY - CATEGORIES PAGE VIEW
-import { CATEGORIES } from '../data.js';
+import { CATEGORIES } from '../data.js?v=1.1.2';
 
 export default function renderCategories() {
   const cardsHtml = CATEGORIES.map(cat => `
@@ -17,11 +17,13 @@ export default function renderCategories() {
   `).join('');
 
   return `
-    <div class="container" style="padding: 50px 0;">
-      <div class="section-header">
-        <h2>Plant Categories</h2>
-        <p>Explore our greenhouse spaces organized by botanical attributes and plant preferences.</p>
+    <section class="categories-hero" style="padding: 80px 0; text-align: center; color: white;">
+      <div class="container">
+        <h1 style="font-size: 3rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Plant Categories</h1>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 10px auto 0; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">Explore our greenhouse spaces organized by botanical attributes and plant preferences.</p>
       </div>
+    </section>
+    <div class="container" style="padding: 50px 0;">
       <div class="plant-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
         ${cardsHtml}
       </div>
