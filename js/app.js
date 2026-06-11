@@ -1,4 +1,4 @@
-// VERDANT HAVEN NURSERY - MAIN BOOTSTRAPPER & ROUTER
+// OUR NURSERY - MAIN BOOTSTRAPPER & ROUTER
 import { storeEvents, getCart, getWishlist, getCurrentUser, addToCart, removeFromCart, updateQuantity, clearCart, getCartTotals, toggleWishlist, loginUser, registerUser, logoutUser, createOrder, showToast } from './store.js';
 import { PLANTS, BLOG_POSTS, MEGA_MENU } from './data.js?v=1.3.0';
 import { CONFIG } from './config.js';

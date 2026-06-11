@@ -2,14 +2,14 @@
 
 export const CONFIG = {
   // Brand Names
-  nurseryName: "Verdant Haven Nursery",
-  nurseryShortName: "Verdant Haven",
+  nurseryName: "Our Nursery",
+  nurseryShortName: "Our",
   tagline: "Premium Botanical Sanctuary",
   
   // Contact Channels
   phone: "",
   phoneDisplay: "",
-  email: "care@verdanthaven.com",
+  email: "care@ournursery.com",
   
   // WhatsApp Catalog & Chats
   whatsappNumber: "",
