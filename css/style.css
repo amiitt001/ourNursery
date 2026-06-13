@@ -3959,6 +3959,7 @@ ul {
   max-width: 1200px;
   margin: 0 auto;
   padding-left: 24px;
+  padding-right: 24px;
   color: var(--white);
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   height: 100%;
@@ -4342,6 +4343,7 @@ ul {
   max-width: 1200px;
   margin: 0 auto;
   padding-left: 24px;
+  padding-right: 24px;
 }
 
 .theme-trust-bar-item {
@@ -4538,6 +4540,7 @@ ul {
   max-width: 1200px;
   margin: 0 auto;
   padding-left: 24px;
+  padding-right: 24px;
 }
 
 .theme-section-header {
@@ -4719,6 +4722,7 @@ ul {
   max-width: 1200px;
   margin: 0 auto;
   padding-left: 24px;
+  padding-right: 24px;
 }
 
 .theme-promo-text {
@@ -4776,6 +4780,7 @@ ul {
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(0,0,0,0.04);
+  min-width: 0;
 }
 
 .theme-plant-card:hover {
@@ -4912,9 +4917,9 @@ ul {
   flex: 1;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .theme-card-body {
-    padding: 14px !important; /* Scale down on extra small mobile screens to prevent overflow */
+    padding: 12px !important; /* Scale down on mobile/tablet screens to prevent overflow */
   }
 }
 
@@ -4969,17 +4974,19 @@ ul {
 
 .theme-card-footer {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   margin-top: auto;
   border-top: 1px dashed var(--border-light);
   padding-top: 12px;
   margin-bottom: 12px;
+  gap: 12px;
 }
 
 .theme-prices {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -4996,13 +5003,13 @@ ul {
 }
 
 .theme-add-btn {
-  width: auto !important;
-  height: auto !important;
-  border-radius: 30px !important;
+  width: 100% !important;
+  height: 40px !important;
+  border-radius: 50px !important;
   background-color: var(--theme-green);
   color: var(--white);
-  padding: 8px 18px !important;
-  font-size: 0.85rem !important;
+  padding: 0 !important;
+  font-size: 1.1rem !important;
   font-weight: 600;
   font-family: var(--font-sans);
   display: flex;
@@ -5026,6 +5033,7 @@ ul {
 
 .theme-card-tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -5509,6 +5517,13 @@ ul {
   }
   .theme-cat-img-wrap {
     height: 150px;
+  }
+  .theme-section-container,
+  .theme-promo-inner,
+  .theme-trust-bar-inner {
+    width: 95%;
+    padding-left: 12px;
+    padding-right: 12px;
   }
   .theme-plant-grid {
     grid-template-columns: repeat(2, 1fr);

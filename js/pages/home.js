@@ -70,7 +70,7 @@ export default function renderHome() {
           <div class="theme-card-footer">
             <div class="theme-prices">${priceHtml}</div>
             <button class="theme-add-btn add-to-cart-btn" data-id="${plant.id}" aria-label="Add to Cart">
-              Add
+              <i class="fa-solid fa-plus"></i>
             </button>
           </div>
           <div class="theme-card-tags">
