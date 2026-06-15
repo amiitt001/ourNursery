@@ -25,7 +25,7 @@ export default function renderBlog(urlParams = {}) {
             </div>
 
             <div class="blog-reader-hero">
-              <img src="${article.image}" alt="${article.title}">
+              <img src="${article.image}" alt="${article.title}" width="800" height="400">
             </div>
 
             <div class="blog-reader-body">
@@ -53,7 +53,7 @@ export default function renderBlog(urlParams = {}) {
     <div class="blog-card">
       <div class="blog-card-media">
         <a href="#blog?id=${post.id}">
-          <img src="${post.image}" alt="${post.title}" class="blog-card-img" loading="lazy">
+          <img src="${post.image}" alt="${post.title}" class="blog-card-img" loading="lazy" width="400" height="250">
         </a>
       </div>
       <div class="blog-card-content">

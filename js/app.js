@@ -4,34 +4,81 @@ import { PLANTS, BLOG_POSTS, MEGA_MENU } from './data.js?v=1.3.0';
 import { CONFIG } from './config.js';
 
 
-// Import Page views
+// Import Page views — home is always needed immediately
 import renderHome from './pages/home.js';
-import renderShop, { renderPlantGridItems } from './pages/shop.js';
-import renderCategories from './pages/categories.js';
-import renderDetails from './pages/details.js';
-import renderCart from './pages/cart.js';
-import renderCheckout from './pages/checkout.js';
-import renderTracking from './pages/tracking.js';
-import renderBlog from './pages/blog.js';
-import renderContact from './pages/contact.js';
-import renderAuth from './pages/auth.js';
-import renderDashboard from './pages/dashboard.js';
+// Module-level reference to renderPlantGridItems — populated when shop module is dynamically loaded
+let _renderPlantGridItems = null;
+
+// All other pages: dynamically imported on-demand to reduce initial JS bundle
+const pageModules = {
+  'shop': async () => {
+    const mod = await import('./pages/shop.js');
+    _renderPlantGridItems = mod.renderPlantGridItems; // capture named export
+    return mod;
+  },
+  'categories': () => import('./pages/categories.js'),
+  'details':    () => import('./pages/details.js'),
+  'cart':       () => import('./pages/cart.js'),
+  'checkout':   () => import('./pages/checkout.js'),
+  'tracking':   () => import('./pages/tracking.js'),
+  'blog':       () => import('./pages/blog.js'),
+  'contact':    () => import('./pages/contact.js'),
+  'auth':       () => import('./pages/auth.js'),
+  'dashboard':  () => import('./pages/dashboard.js'),
+};
 import { initChatbot } from './chatbot.js';
 
-// --- ROUTER CONFIGURATION ---
-const routes = {
-  'home': renderHome,
-  'shop': renderShop,
-  'categories': renderCategories,
-  'details': renderDetails,
-  'cart': renderCart,
-  'checkout': renderCheckout,
-  'tracking': renderTracking,
-  'blog': renderBlog,
-  'contact': renderContact,
-  'auth': renderAuth,
-  'dashboard': renderDashboard
-};
+// --- SVG SPRITE CONVERTER (Font Awesome replacement) ---
+let isReplacing = false;
+export function convertFaToSvg(root = document) {
+  const faElements = root.querySelectorAll('i[class*="fa-"], span[class*="fa-"]');
+  if (!faElements.length) return;
+  
+  if (isReplacing) return;
+  isReplacing = true;
+  
+  faElements.forEach(el => {
+    const iconClass = [...el.classList].find(c => c.startsWith('fa-') && !['fa-solid', 'fa-regular', 'fa-brands', 'fa-lg', 'fa-2x', 'fa-3x', 'fa-fw', 'fa-spin'].includes(c));
+    if (!iconClass) return;
+    
+    const iconName = iconClass.substring(3);
+    let spriteId = `icon-${iconName}`;
+    
+    // Map regular variants if present
+    if (el.classList.contains('fa-regular')) {
+      const regulars = ['heart', 'credit-card', 'trash-can', 'star', 'thumbs-up', 'thumbs-down', 'user', 'id-card'];
+      if (regulars.includes(iconName)) {
+        spriteId = `icon-${iconName}-regular`;
+      }
+    }
+    
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const otherClasses = [...el.classList].filter(c => !c.startsWith('fa-') && c !== 'fa-solid' && c !== 'fa-regular' && c !== 'fa-brands');
+    svg.setAttribute('class', `svg-icon ${otherClasses.join(' ')}`);
+    svg.setAttribute('aria-hidden', 'true');
+    
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', `#${spriteId}`);
+    svg.appendChild(use);
+    
+    el.parentNode.replaceChild(svg, el);
+  });
+  
+  isReplacing = false;
+}
+
+// Observe DOM changes to dynamically convert new icons
+const observer = new MutationObserver(() => {
+  convertFaToSvg(document.body || document.documentElement);
+});
+observer.observe(document.documentElement, { childList: true, subtree: true });
+
+// Convert initial icons immediately
+if (document.body) {
+  convertFaToSvg(document.body);
+} else {
+  document.addEventListener('DOMContentLoaded', () => convertFaToSvg(document.body));
+}
 
 // Parse current URL hash
 function parseLocation() {
@@ -56,10 +103,26 @@ function parseLocation() {
   return { route, params };
 }
 
-// Router main execution
-function router() {
+// Router main execution — async to support dynamic page imports
+async function router() {
   const { route, params } = parseLocation();
-  const renderer = routes[route] || renderHome;
+
+  // Resolve renderer: home is static, others are dynamic imports
+  let renderer;
+  if (route === 'home' || route === '') {
+    renderer = renderHome;
+  } else if (pageModules[route]) {
+    try {
+      const mod = await pageModules[route]();
+      // Support both default export and named export patterns
+      renderer = mod.default || mod;
+    } catch (e) {
+      console.warn(`Failed to load page module: ${route}`, e);
+      renderer = renderHome;
+    }
+  } else {
+    renderer = renderHome;
+  }
 
   // Mount page content
   const appContainer = document.getElementById('app');
@@ -552,21 +615,41 @@ function initHomeSlider() {
 
   if (!slides.length) return;
 
-  // Set initial background images based on responsive design
-  const updateSlideBackgrounds = () => {
+  // Track which slides have already had their background set
+  const loadedSlides = new Set();
+
+  // Load background for a specific slide index (lazy)
+  const loadSlideBg = (index) => {
+    if (loadedSlides.has(index)) return;
+    const slide = slides[index];
+    if (!slide) return;
     const isMobile = window.innerWidth <= 768;
-    slides.forEach(slide => {
-      const imgUrl = isMobile ? slide.getAttribute('data-mobile-img') : slide.getAttribute('data-desktop-img');
-      if (imgUrl) {
-        slide.style.backgroundImage = `url('${imgUrl}')`;
-      }
-    });
+    const imgUrl = isMobile
+      ? slide.getAttribute('data-mobile-img')
+      : slide.getAttribute('data-desktop-img');
+    if (imgUrl) {
+      slide.style.backgroundImage = `url('${imgUrl}')`;
+      loadedSlides.add(index);
+    }
   };
 
-  updateSlideBackgrounds();
+  // Immediately load slide 0 (LCP element) — critical path
+  loadSlideBg(0);
 
+  // Preload slide 1 after a short delay so it doesn't compete with LCP
+  setTimeout(() => loadSlideBg(1), 1500);
+
+  // On resize: reload already-loaded slides with the correct breakpoint image
   const handleResize = () => {
-    updateSlideBackgrounds();
+    loadedSlides.forEach(index => {
+      const slide = slides[index];
+      if (!slide) return;
+      const isMobile = window.innerWidth <= 768;
+      const imgUrl = isMobile
+        ? slide.getAttribute('data-mobile-img')
+        : slide.getAttribute('data-desktop-img');
+      if (imgUrl) slide.style.backgroundImage = `url('${imgUrl}')`;
+    });
   };
   window.homeSliderResizeHandler = handleResize;
   window.addEventListener('resize', handleResize);
@@ -583,6 +666,11 @@ function initHomeSlider() {
     } else {
       currentIndex = index;
     }
+
+    // Lazy-load the slide being shown + preload the next one
+    loadSlideBg(currentIndex);
+    const nextIdx = (currentIndex + 1) % slides.length;
+    loadSlideBg(nextIdx);
 
     // Update active class on slides
     slides.forEach((slide, i) => {
@@ -899,7 +987,7 @@ function bindShopFilters(params) {
 
     // Re-render
     const grid = document.getElementById('shop-plant-grid');
-    if (grid) grid.innerHTML = renderPlantGridItems(filtered);
+    if (grid) grid.innerHTML = (_renderPlantGridItems || (() => ''))(filtered);
 
     // Update count labels
     const countNum = document.getElementById('results-count-num');

@@ -33,7 +33,7 @@ export default function renderTracking(urlParams = {}) {
       const itemsListHtml = foundOrder.items.map(item => `
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding: 10px 0;">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="${item.image}" alt="${item.name}" style="width: 40px; height: 40px; border-radius: 6px; object-fit: cover;">
+            <img src="${item.image}" alt="${item.name}" style="width: 40px; height: 40px; border-radius: 6px; object-fit: cover;" width="40" height="40">
             <span><strong>${item.name}</strong> <span style="color: var(--sage);">x${item.quantity}</span></span>
           </div>
           <span style="font-weight: 600;">₹${item.price * item.quantity}</span>

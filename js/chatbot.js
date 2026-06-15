@@ -1,40 +1,6 @@
 import { CONFIG } from './config.js';
 
 export function initChatbot() {
-  // Create and inject chatbot HTML elements
-  const chatbotContainer = document.createElement('div');
-  chatbotContainer.id = 'chatbot-integration-container';
-  chatbotContainer.innerHTML = `
-    <!-- Floating Chatbot Button -->
-    <div class="chatbot-float-btn" id="chatbot-float-btn">
-      <i class="fa-solid fa-robot"></i>
-      <span class="chatbot-tooltip">Garden Assistant</span>
-    </div>
-
-    <!-- Chatbot Window -->
-    <div class="chatbot-window" id="chatbot-window">
-      <div class="chatbot-header">
-        <div class="chatbot-header-info">
-          <div class="chatbot-avatar">
-            <i class="fa-solid fa-robot"></i>
-          </div>
-          <div>
-            <h4>${CONFIG.nurseryShortName} Assistant</h4>
-            <span class="chatbot-status"><span class="status-dot"></span> Online</span>
-          </div>
-        </div>
-        <button class="chatbot-close-btn" id="chatbot-close-btn">&times;</button>
-      </div>
-      <div class="chatbot-messages" id="chatbot-messages"></div>
-      <div class="chatbot-quick-replies" id="chatbot-quick-replies"></div>
-      <div class="chatbot-input-container">
-        <input type="text" id="chatbot-input" placeholder="Ask about plant care, location..." autocomplete="off">
-        <button id="chatbot-send-btn" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(chatbotContainer);
-
   const floatBtn = document.getElementById('chatbot-float-btn');
   const windowEl = document.getElementById('chatbot-window');
   const closeBtn = document.getElementById('chatbot-close-btn');
@@ -42,6 +8,14 @@ export function initChatbot() {
   const inputEl = document.getElementById('chatbot-input');
   const sendBtn = document.getElementById('chatbot-send-btn');
   const quickRepliesContainer = document.getElementById('chatbot-quick-replies');
+
+  if (!floatBtn || !windowEl) return;
+
+  // Update chatbot header brand name dynamically
+  const headerTitle = windowEl.querySelector('.chatbot-header-info h4');
+  if (headerTitle) {
+    headerTitle.textContent = `${CONFIG.nurseryShortName || 'Our Nursery'} Assistant`;
+  }
 
   // Toggle chatbot visibility
   floatBtn.addEventListener('click', () => {

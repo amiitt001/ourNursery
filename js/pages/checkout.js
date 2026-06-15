@@ -22,7 +22,7 @@ export default function renderCheckout() {
   // Generate Items Summary HTML
   const itemsSummaryHtml = cart.map(item => `
     <div class="order-summary-item">
-      <img src="${item.image}" alt="${item.name}">
+      <img src="${item.image}" alt="${item.name}" width="44" height="44">
       <div class="summary-item-details">
         <p class="summary-item-name">${item.name} <span style="color: var(--sage);">x${item.quantity}</span></p>
         <p class="summary-item-price">₹${item.price * item.quantity}</p>

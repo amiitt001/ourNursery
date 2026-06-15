@@ -118,7 +118,7 @@ export default function renderDashboard(urlParams = {}) {
               <i class="fa-solid fa-heart"></i>
             </button>
             <a href="#details?id=${item.id}">
-              <img src="${item.image}" alt="${item.name}" class="plant-card-img" loading="lazy">
+              <img src="${item.image}" alt="${item.name}" class="plant-card-img" loading="lazy" width="400" height="500">
             </a>
           </div>
           <div class="plant-card-content">

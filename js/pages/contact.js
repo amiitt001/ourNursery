@@ -52,7 +52,7 @@ export default function renderContact() {
 
           <!-- Stylized Map Placeholder -->
           <div style="background-color: var(--white); border: 1px solid var(--border-light); border-radius: var(--border-radius); overflow: hidden; height: 180px; position: relative;">
-            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(45, 106, 79, 0.08), rgba(45, 106, 79, 0.04)), url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=80') center/cover;"></div>
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(45, 106, 79, 0.08), rgba(45, 106, 79, 0.04)), url('assets/plant_p26.webp') center/cover;"></div>
             <div style="position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 80%;">
               <i class="fa-solid fa-map-location-dot" style="font-size: 2rem; color: var(--primary-emerald);"></i>
               <h4 style="margin: 8px 0 4px 0; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700;">${CONFIG.locationHubName}</h4>

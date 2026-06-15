@@ -28,7 +28,7 @@ export default function renderDetails(urlParams = {}) {
             <i class="${heartIcon}"></i>
           </button>
           <a href="#details?id=${p.id}">
-            <img src="${p.image}" alt="${p.name}" class="plant-card-img" loading="lazy">
+            <img src="${p.image}" alt="${p.name}" class="plant-card-img" loading="lazy" width="400" height="500">
           </a>
         </div>
         <div class="plant-card-content">
@@ -94,14 +94,14 @@ export default function renderDetails(urlParams = {}) {
         <!-- Left: Image Gallery -->
         <div class="detail-gallery">
           <div class="gallery-main">
-            <img id="main-detail-img" src="${plant.image}" alt="${plant.name}">
+            <img id="main-detail-img" src="${plant.image}" alt="${plant.name}" width="600" height="600">
           </div>
           <div class="gallery-thumbs">
             <div class="gallery-thumb active" onclick="document.getElementById('main-detail-img').src='${plant.image}'; document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');">
-              <img src="${plant.image}" alt="${plant.name} view 1">
+              <img src="${plant.image}" alt="${plant.name} view 1" width="70" height="70">
             </div>
-            <div class="gallery-thumb" onclick="document.getElementById('main-detail-img').src='https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=800&q=80'; document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');">
-              <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=800&q=80" alt="Plant alternative view">
+            <div class="gallery-thumb" onclick="document.getElementById('main-detail-img').src='assets/plant_p3.webp'; document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');">
+              <img src="assets/plant_p3.webp" alt="Plant alternative view" width="70" height="70">
             </div>
           </div>
         </div>

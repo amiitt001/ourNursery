@@ -39,7 +39,7 @@ export function renderPlantGridItems(filteredPlants) {
             <i class="${heartIcon}"></i>
           </button>
           <a href="#details?id=${plant.id}">
-            <img src="${plant.image}" alt="${plant.name}" class="plant-card-img" loading="lazy">
+            <img src="${plant.image}" alt="${plant.name}" class="plant-card-img" loading="lazy" width="400" height="500">
           </a>
         </div>
         <div class="plant-card-content">

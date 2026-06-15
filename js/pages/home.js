@@ -49,7 +49,7 @@ export default function renderHome() {
             <i class="${heartIcon}"></i>
           </button>
           <a href="#details?id=${plant.id}">
-            <img src="${plant.image}" alt="${plant.name}" class="theme-card-img" loading="lazy">
+            <img src="${plant.image}" alt="${plant.name}" class="theme-card-img" loading="lazy" width="400" height="400">
           </a>
           <div class="theme-card-hover-overlay">
             <button class="theme-quick-add add-to-cart-btn" data-id="${plant.id}">
@@ -90,7 +90,7 @@ export default function renderHome() {
         <div class="theme-review-stars">${starsHtml}</div>
         <p class="theme-review-text">"${t.text}"</p>
         <div class="theme-review-author">
-          <img src="${t.avatar}" alt="${t.user}" class="theme-review-avatar" loading="lazy">
+          <img src="${t.avatar}" alt="${t.user}" class="theme-review-avatar" loading="lazy" width="44" height="44">
           <div>
             <h4>${t.user}</h4>
             <p>${t.date}</p>
@@ -105,7 +105,7 @@ export default function renderHome() {
     <section class="theme-hero-slider">
       <div class="hero-slides-container">
         <!-- Slide 1 -->
-        <div class="hero-slide active" data-desktop-img="assets/hero-banner-1.png" data-mobile-img="assets/phonebg1.png">
+        <div class="hero-slide active" data-desktop-img="assets/hero-banner-1.webp" data-mobile-img="assets/phonebg1.webp">
           <a href="#shop" class="hero-slide-link">
             <div class="hero-slide-overlay"></div>
             <div class="hero-slide-content">
@@ -117,7 +117,7 @@ export default function renderHome() {
           </a>
         </div>
         <!-- Slide 2 -->
-        <div class="hero-slide" data-desktop-img="assets/hero-banner-2.jpg" data-mobile-img="assets/phone_banner4.png">
+        <div class="hero-slide" data-desktop-img="assets/hero-banner-2.webp" data-mobile-img="assets/phone_banner4.webp">
           <a href="#shop" class="hero-slide-link">
             <div class="hero-slide-overlay"></div>
             <div class="hero-slide-content">
@@ -129,7 +129,7 @@ export default function renderHome() {
           </a>
         </div>
         <!-- Slide 3 -->
-        <div class="hero-slide" data-desktop-img="assets/hero-banner-3.jpg" data-mobile-img="assets/phone_banner3.png">
+        <div class="hero-slide" data-desktop-img="assets/hero-banner-3.webp" data-mobile-img="assets/phone_banner3.webp">
           <a href="#blog" class="hero-slide-link">
             <div class="hero-slide-overlay"></div>
             <div class="hero-slide-content">
@@ -141,7 +141,7 @@ export default function renderHome() {
           </a>
         </div>
         <!-- Slide 4 -->
-        <div class="hero-slide" data-desktop-img="assets/hero-banner-4.png" data-mobile-img="assets/phonebg5.png">
+        <div class="hero-slide" data-desktop-img="assets/hero-banner-4.webp" data-mobile-img="assets/phonebg5.webp">
           <a href="#shop" class="hero-slide-link">
             <div class="hero-slide-overlay"></div>
             <div class="hero-slide-content">
@@ -153,7 +153,7 @@ export default function renderHome() {
           </a>
         </div>
         <!-- Slide 5 -->
-        <div class="hero-slide" data-desktop-img="assets/hero-banner-5.png" data-mobile-img="assets/phone_banner2.png">
+        <div class="hero-slide" data-desktop-img="assets/hero-banner-5.webp" data-mobile-img="assets/phone_banner2.webp">
           <a href="#shop" class="hero-slide-link">
             <div class="hero-slide-overlay"></div>
             <div class="hero-slide-content">
@@ -234,7 +234,7 @@ export default function renderHome() {
     </section>
 
     <!-- FEATURED COLLECTION BANNER (Luxury Aesthetic) -->
-    <section class="theme-featured-banner" style="background-image: url('assets/background3.png');">
+    <section class="theme-featured-banner" style="background-image: url('assets/background3.webp');">
       <div class="theme-featured-overlay"></div>
       <div class="theme-featured-inner">
         <span class="featured-eyebrow">🌿 Rare Plants Collection</span>
@@ -259,8 +259,10 @@ export default function renderHome() {
         </div>
         <div class="theme-promo-img">
           <img 
-            src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80" 
+            src="assets/plant_p20.webp" 
             alt="Plant Bundle Offer" 
+            width="480" 
+            height="320"
           >
         </div>
       </div>

@@ -31,8 +31,8 @@ const defaultUser = {
       id: "TGN-98471-IN",
       date: "May 28, 2026",
       items: [
-        { id: "snake-plant-laurentii", name: "Snake Plant Laurentii", price: 499, quantity: 1, image: "https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?auto=format&fit=crop&w=800&q=80" },
-        { id: "zebra-haworthia", name: "Zebra Haworthia Succulent", price: 199, quantity: 2, image: "https://images.unsplash.com/photo-1613143323159-251f28b7e231?auto=format&fit=crop&w=800&q=80" }
+        { id: "snake-plant-laurentii", name: "Snake Plant Laurentii", price: 499, quantity: 1, image: "assets/plant_p2.webp" },
+        { id: "zebra-haworthia", name: "Zebra Haworthia Succulent", price: 199, quantity: 2, image: "assets/plant_p7.webp" }
       ],
       subtotal: 897,
       discount: 0,

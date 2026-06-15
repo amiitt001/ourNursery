@@ -23,7 +23,7 @@ export default function renderCart() {
     return `
       <tr data-id="${item.id}">
         <td class="cart-product-cell">
-          <img src="${item.image}" alt="${item.name}" class="cart-prod-img">
+          <img src="${item.image}" alt="${item.name}" class="cart-prod-img" width="64" height="64">
           <div class="cart-prod-info">
             <a href="#details?id=${item.id}"><h4>${item.name}</h4></a>
             <p>${item.category}</p>

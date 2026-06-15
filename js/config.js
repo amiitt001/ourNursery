@@ -2,8 +2,8 @@
 
 export const CONFIG = {
   // Brand Names
-  nurseryName: "Our Nursery",
-  nurseryShortName: "Our",
+  nurseryName: "",
+  nurseryShortName: "",
   tagline: "Premium Botanical Sanctuary",
   
   // Contact Channels
@@ -28,5 +28,5 @@ export const CONFIG = {
   locationDescription: "Every plant is hand-inspected, roots conditioned, and acclimated before leaving our greenhouse. We guarantee freshness for 30 days.",
   
   // Asset Paths
-  logoPath: "assets/logo.png"
+  logoPath: "assets/logo.webp"
 };

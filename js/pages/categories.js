@@ -5,7 +5,7 @@ export default function renderCategories() {
   const cardsHtml = CATEGORIES.map(cat => `
     <div class="plant-card" style="box-shadow: var(--shadow-md); border-radius: var(--border-radius); overflow: hidden;">
       <div class="plant-card-media" style="aspect-ratio: 16/10;">
-        <img src="${cat.image}" alt="${cat.name}" class="plant-card-img" style="height: 100%; object-fit: cover;">
+        <img src="${cat.image}" alt="${cat.name}" class="plant-card-img" style="height: 100%; object-fit: cover;" width="400" height="250">
       </div>
       <div class="plant-card-content" style="padding: 24px; text-align: center;">
         <h3 style="font-size: 1.5rem; margin-bottom: 8px;">${cat.name}</h3>
