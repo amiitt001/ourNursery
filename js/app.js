@@ -26,15 +26,22 @@ const pageModules = {
   'auth':       () => import('./pages/auth.js'),
   'dashboard':  () => import('./pages/dashboard.js'),
 };
-import { initChatbot } from './chatbot.js';
 
 // --- SVG SPRITE CONVERTER (Font Awesome replacement) ---
 let isReplacing = false;
 export function convertFaToSvg(root = document) {
-  const faElements = root.querySelectorAll('i[class*="fa-"], span[class*="fa-"]');
+  if (isReplacing) return;
+
+  let faElements = [];
+  if (root.querySelectorAll) {
+    faElements = Array.from(root.querySelectorAll('i[class*="fa-"], span[class*="fa-"]'));
+  }
+  if (root.matches && (root.matches('i[class*="fa-"]') || root.matches('span[class*="fa-"]'))) {
+    faElements.push(root);
+  }
+  
   if (!faElements.length) return;
   
-  if (isReplacing) return;
   isReplacing = true;
   
   faElements.forEach(el => {
@@ -68,8 +75,14 @@ export function convertFaToSvg(root = document) {
 }
 
 // Observe DOM changes to dynamically convert new icons
-const observer = new MutationObserver(() => {
-  convertFaToSvg(document.body || document.documentElement);
+const observer = new MutationObserver((mutations) => {
+  mutations.forEach(mutation => {
+    mutation.addedNodes.forEach(node => {
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        convertFaToSvg(node);
+      }
+    });
+  });
 });
 observer.observe(document.documentElement, { childList: true, subtree: true });
 
@@ -218,7 +231,7 @@ function renderCartDrawerItems() {
   // Construct items HTML
   const itemsHtml = cart.map(item => `
     <div class="cart-item-card" data-id="${item.id}">
-      <img src="${item.image}" alt="${item.name}" class="cart-item-thumb">
+      <img src="${item.image}" alt="${item.name}" class="cart-item-thumb" width="70" height="70">
       <div class="cart-item-details">
         <div class="cart-item-title-row">
           <span class="cart-item-title">${item.name}</span>
@@ -405,7 +418,7 @@ function initMegaMenu() {
       <div class="mobile-mega-panel" id="mobile-mega-panel" hidden>
         ${categories.map(category => `
           <a href="${category.href}" class="mobile-mega-category">
-            <img src="${category.image}" alt="" loading="lazy" decoding="async">
+            <img src="${category.image}" alt="" loading="lazy" decoding="async" width="48" height="48">
             <span><strong>${category.label}</strong><small>${category.description}</small></span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
@@ -1574,7 +1587,7 @@ function applyBranding() {
   const headerLogoContainer = document.getElementById('header-logo-container');
   if (headerLogoContainer) {
     headerLogoContainer.innerHTML = `
-      <img src="${CONFIG.logoPath}" alt="${CONFIG.nurseryName} Logo" class="header-logo-img">
+      <img src="${CONFIG.logoPath}" alt="${CONFIG.nurseryName} Logo" class="header-logo-img" width="48" height="48">
       <div class="logo-text">
         <span class="brand-title">${CONFIG.nurseryShortName}</span>
         <span class="brand-subtitle">Nursery</span>
@@ -1601,7 +1614,7 @@ function applyBranding() {
   const footerLogo = document.querySelector('.footer-logo');
   if (footerLogo) {
     footerLogo.innerHTML = `
-      <img src="${CONFIG.logoPath}" alt="${CONFIG.nurseryName} Logo" class="footer-logo-img">
+      <img src="${CONFIG.logoPath}" alt="${CONFIG.nurseryName} Logo" class="footer-logo-img" width="48" height="48" loading="lazy" decoding="async">
       <div>
         <h3>${CONFIG.nurseryName}</h3>
         <p>${CONFIG.tagline}</p>
@@ -1680,6 +1693,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initial sync UI
   syncUI();
 
-  // Initialize interactive botanical chatbot
-  initChatbot();
+  // Initialize interactive botanical chatbot after page loads
+  window.addEventListener('load', () => {
+    import('./chatbot.js').then(mod => {
+      mod.initChatbot();
+    });
+  });
 });

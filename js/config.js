@@ -28,5 +28,5 @@ export const CONFIG = {
   locationDescription: "Every plant is hand-inspected, roots conditioned, and acclimated before leaving our greenhouse. We guarantee freshness for 30 days.",
   
   // Asset Paths
-  logoPath: "assets/logo.webp"
+  logoPath: "assets/logo-96.webp"
 };

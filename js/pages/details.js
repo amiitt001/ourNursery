@@ -202,19 +202,19 @@ export default function renderDetails(urlParams = {}) {
         <div class="tab-pane active" id="tab-care-guide">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
             <div style="background-color: var(--white); border-radius: var(--border-radius); padding: 24px; border: 1px solid var(--border-light);">
-              <h4 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--primary-deep);"><i class="fa-solid fa-sun"></i> Light Requirements</h4>
+              <h2 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--primary-deep); font-size: 1.1rem; font-weight: 700;"><i class="fa-solid fa-sun"></i> Light Requirements</h2>
               <p style="font-size: 0.9rem; color: #55625D;">${plant.careInstructions.light}</p>
             </div>
             <div style="background-color: var(--white); border-radius: var(--border-radius); padding: 24px; border: 1px solid var(--border-light);">
-              <h4 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--primary-deep);"><i class="fa-solid fa-droplet"></i> Watering Guide</h4>
+              <h2 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--primary-deep); font-size: 1.1rem; font-weight: 700;"><i class="fa-solid fa-droplet"></i> Watering Guide</h2>
               <p style="font-size: 0.9rem; color: #55625D;">${plant.careInstructions.water}</p>
             </div>
             <div style="background-color: var(--white); border-radius: var(--border-radius); padding: 24px; border: 1px solid var(--border-light);">
-              <h4 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--primary-deep);"><i class="fa-solid fa-temperature-half"></i> Climate & Temp</h4>
+              <h2 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--primary-deep); font-size: 1.1rem; font-weight: 700;"><i class="fa-solid fa-temperature-half"></i> Climate & Temp</h2>
               <p style="font-size: 0.9rem; color: #55625D;">${plant.careInstructions.temp}</p>
             </div>
             <div style="background-color: var(--white); border-radius: var(--border-radius); padding: 24px; border: 1px solid var(--border-light);">
-              <h4 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--primary-deep);"><i class="fa-solid fa-mountain"></i> Soil & Potting</h4>
+              <h2 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--primary-deep); font-size: 1.1rem; font-weight: 700;"><i class="fa-solid fa-mountain"></i> Soil & Potting</h2>
               <p style="font-size: 0.9rem; color: #55625D;">${plant.careInstructions.soil}</p>
             </div>
           </div>
@@ -258,7 +258,7 @@ export default function renderDetails(urlParams = {}) {
               
               <!-- Review writer form -->
               <div class="write-review-widget">
-                <h4>Write a review for this plant</h4>
+                <h2>Write a review for this plant</h2>
                 <form id="plant-review-form" onsubmit="event.preventDefault();">
                   <div class="rating-select-row">
                     <span>Your Rating:</span>

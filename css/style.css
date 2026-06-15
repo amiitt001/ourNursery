@@ -2062,6 +2062,7 @@ ul {
   padding-top: 24px;
 }
 
+.write-review-widget h2,
 .write-review-widget h4 {
   font-family: var(--font-sans);
   font-size: 1.1rem;
@@ -3883,7 +3884,7 @@ ul {
   --theme-bg-soft: #f7f6f2;
   --theme-orange: #ff9900;
   --theme-text-dark: #1e293b;
-  --theme-text-muted: #64748b;
+  --theme-text-muted: #475569;
   --theme-border: #f1f5f9;
 }
 
@@ -3997,6 +3998,7 @@ ul {
   backdrop-filter: blur(4px);
 }
 
+.hero-slide-content h1,
 .hero-slide-content h2 {
   font-size: 3.5rem;
   font-family: var(--font-serif);
@@ -5964,6 +5966,7 @@ ul {
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
   }
 
+  .hero-slide-content h1,
   .hero-slide-content h2 {
     font-size: 2.2rem !important; /* Strong typography hierarchy */
     font-family: var(--font-serif) !important;

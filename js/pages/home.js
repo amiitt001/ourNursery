@@ -110,7 +110,7 @@ export default function renderHome() {
             <div class="hero-slide-overlay"></div>
             <div class="hero-slide-content">
               <span class="slide-eyebrow"><i class="fa-solid fa-seedling"></i> India's Premium Nursery</span>
-              <h2>Bring Nature <br> Home</h2>
+              <h1>Bring Nature <br> Home</h1>
               <p>Fresh hand-nurtured plants <br> delivered straight to your door.</p>
               <span class="slide-btn">Shop Plants <i class="fa-solid fa-arrow-right"></i></span>
             </div>
@@ -263,6 +263,8 @@ export default function renderHome() {
             alt="Plant Bundle Offer" 
             width="480" 
             height="320"
+            loading="lazy"
+            decoding="async"
           >
         </div>
       </div>

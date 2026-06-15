@@ -15,7 +15,6 @@
   <!-- Preload LCP hero image (slide 1) for instant rendering -->
   <link rel="preload" as="image" href="assets/hero-banner-1.webp" media="(min-width: 769px)">
   <link rel="preload" as="image" href="assets/phonebg1.webp" media="(max-width: 768px)">
-  <link rel="preload" as="image" href="assets/background3.webp">
   <!-- Core Stylesheet (loaded first, blocking intentional) -->
   <link rel="stylesheet" href="css/style.min.css?v=1.4.0">
   <!-- Google Fonts — async to prevent render-blocking (reduced weights: 400,600,700 only) -->
@@ -366,7 +365,7 @@
         <!-- Footer Col 1: About & Logo -->
         <div class="footer-col brand-col">
           <div class="footer-logo">
-            <img src="assets/logo-96.webp" alt="Our Nursery Logo" class="footer-logo-img" width="48" height="48">
+            <img src="assets/logo-96.webp" alt="Our Nursery Logo" class="footer-logo-img" width="48" height="48" loading="lazy" decoding="async">
             <div>
               <h3>Our Nursery</h3>
               <p>Premium Botanical Sanctuary</p>
